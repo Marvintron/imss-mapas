@@ -32,7 +32,7 @@
 <aside id="side" class="fixed md:static inset-y-0 left-0 z-[1100] w-[88vw] max-w-[380px] shrink-0 bg-white shadow-xl flex flex-col overflow-y-auto transition-transform -translate-x-full md:translate-x-0" aria-label="Regiones, unidades y filtros">
   <div class="p-3 border-b space-y-2">
     <div class="flex items-start justify-between gap-2">
-      <h1 class="font-bold text-base leading-tight">IMSS México <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.4, ver novedades">v1.4</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span class="font-normal text-xs text-slate-600">Clínicas, hospitales y médicos en los 32 estados</span></h1>
+      <h1 class="font-bold text-base leading-tight">IMSS México <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.5, ver novedades">v1.5</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span class="font-normal text-xs text-slate-600">Clínicas, hospitales y médicos en los 32 estados</span></h1>
       <button id="close" class="md:hidden px-3 py-2 rounded border" aria-label="Cerrar lista">✕</button>
     </div>
     <div class="rounded border border-amber-300 bg-amber-50 p-2 space-y-2" lang="es">
@@ -49,8 +49,10 @@
       <label class="flex items-center gap-2 py-1"><input type="checkbox" id="sR" class="w-4 h-4"><span class="w-5 h-5 rounded-full grid place-items-center text-white text-[11px] font-bold" style="background:#78350f">R</span>IMSS rural <span class="text-slate-500 text-xs">3,740 unidades</span></label>
       <p id="sysMsg" role="status" class="text-xs"></p>
     </fieldset>
+    <label class="block text-xs font-bold mb-2">¿Qué tipo de médico eres?
+      <select id="mine" class="block w-full mt-1 border border-slate-400 rounded px-2 py-2 text-sm font-normal bg-white"></select></label>
     <details id="spec" class="rounded border border-slate-300 text-sm">
-      <summary class="px-2 py-2 cursor-pointer">Médicos mostrados: <b id="specSum">Médicos familiares</b></summary>
+      <summary class="px-2 py-2 cursor-pointer">Ver varias especialidades: <b id="specSum">Médicos familiares</b></summary>
       <div class="p-2 border-t space-y-2">
         <div id="specList" class="grid grid-cols-2 gap-x-2 max-h-52 overflow-y-auto text-xs"></div>
         <label class="flex items-center gap-2 py-1 text-xs"><input type="checkbox" id="only" class="w-4 h-4">Solo unidades con <select id="how" class="border border-slate-400 rounded px-1 py-1"><option value="some">alguna de estas</option><option value="every">todas estas</option></select></label>
@@ -70,16 +72,16 @@
         <ul id="hits" class="bg-white divide-y rounded"></ul>
         <p id="msg" role="status" class="text-xs">Agrega distancias en línea recta. Al buscar, el texto se envía a OpenStreetMap.</p>
       </form></details>
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <b id="count" class="text-xs"></b>
-      <div class="flex gap-1 text-xs shrink-0" role="group" aria-label="Ordenar"><button class="tog border rounded px-2 py-2" data-sort="docs" aria-pressed="true">Médicos</button><button class="tog border rounded px-2 py-2" data-sort="load" aria-pressed="false">Carga</button><button class="tog border rounded px-2 py-2" data-sort="km" aria-pressed="false">km</button><button class="tog border rounded px-2 py-2" data-sort="name" aria-pressed="false">A–Z</button></div>
+      <div class="flex gap-1 text-xs shrink-0" role="group" aria-label="Ordenar"><button class="tog border rounded px-2 py-2" data-sort="docs" aria-pressed="true">Médicos</button><button class="tog border rounded px-2 py-2" data-sort="load" aria-pressed="false">Carga</button><button class="tog border rounded px-2 py-2" data-sort="up" aria-pressed="false" title="Mayor probabilidad de subir en 2026">Sube</button><button class="tog border rounded px-2 py-2" data-sort="km" aria-pressed="false">km</button><button class="tog border rounded px-2 py-2" data-sort="name" aria-pressed="false">A–Z</button></div>
     </div>
   </div>
   <ul id="list" class="divide-y"></ul>
   <details class="p-3 border-t text-xs"><summary class="font-bold cursor-pointer">Sobre los datos</summary>
     <div class="space-y-2 mt-2">
       <p><b>Médicos, consultorios y camas:</b> Secretaría de Salud, Recursos en Salud Sectorial, 31 de diciembre de 2025. Cada médico cuenta una vez, con el tipo que reportó la unidad. Las vacantes no son públicas, así que el mapa no las muestra.</p>
-      <p><b>Pacientes:</b> IMSS, personas asignadas a un consultorio, noviembre de 2024. "Carga" son los pacientes por médico familiar.</p>
+      <p><b>Pacientes:</b> IMSS, personas asignadas a un consultorio, noviembre de 2024. "Carga" son los pacientes por médico familiar. La historia por año usa la Memoria Estadística 2025 del IMSS, que cuenta a todos los adscritos; por eso puede dar otro número. Cómo se calcula la estimación 2026: en Ayuda.</p>
       <p><b>Regiones:</b> cada una es una OOAD del IMSS con su sección del SNTSS. Sus números son las claves del IMSS. Los límites dentro de la Ciudad de México, el Estado de México y Veracruz son aproximados: siguen a la clínica más cercana. Las secciones de la Ciudad de México y de algunos hospitales del Estado de México son en parte inferidas; confirma con Personal.</p>
       <p><b>Ubicaciones:</b> DENUE del INEGI, OpenStreetMap y el catálogo oficial de salud, que puede fallar por varios km. Las unidades en blanco no se confirmaron con otra fuente; revísalas en Google Maps.</p>
       <p><b>IMSS-Bienestar:</b> los servicios de salud que recibió de los estados. Contrata aparte del IMSS. <b>IMSS rural:</b> el antiguo programa IMSS-Bienestar (Coplamar), que un <a class="underline" target="_blank" rel="noopener" href="https://www.gob.mx/presidencia/prensa/presidenta-firma-decreto-para-incorporar-hospitales-y-unidades-medicas-rurales-al-imss-en-beneficio-de-10-8-millones-de-mexicanos">decreto de julio de 2025</a> incorporó al IMSS. Los dos vienen de la misma fuente de médicos. No hay datos públicos de pacientes por médico para ellos, y no se muestran unidades móviles, brigadas, oficinas ni almacenes.</p>
@@ -90,7 +92,7 @@
   <div id="map" aria-label="Mapa de unidades del IMSS"></div>
   <div id="hint" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-red-600 text-white rounded-full shadow px-4 py-2 text-sm font-bold whitespace-nowrap">Toca tu punto de partida</div>
   <button id="open" class="md:hidden absolute top-3 left-3 z-[1000] bg-white rounded shadow px-4 py-3 font-bold">☰ Lista</button>
-  <div class="absolute bottom-7 left-3 max-w-[calc(100%-5.5rem)] z-[900] bg-white/90 rounded shadow px-2 py-1 text-[11px] leading-tight pointer-events-none"><b>Círculo</b> = clínica · <b>Cuadro con +</b> = hospital<br><b>Blanco</b> = ubicación aproximada · <b>Punto</b> = acércate para ver su número<span id="sysKey"></span></div>
+  <div id="key" class="absolute bottom-7 left-3 max-w-[calc(100%-5.5rem)] z-[900] bg-white/90 rounded shadow px-2 py-1 text-[11px] leading-tight pointer-events-none"><b>Círculo</b> = clínica · <b>Cuadro con +</b> = hospital<br><b>Blanco</b> = ubicación aproximada · <b>Punto</b> = acércate para ver su número<span id="sysKey"></span></div>
 </main>
 <dialog id="help" lang="es" aria-labelledby="helpT" class="rounded-lg shadow-xl p-0 w-[92vw] max-w-xl text-slate-800 text-sm">
   <div class="sticky top-0 bg-white border-b px-4 py-3 flex items-center justify-between"><h2 id="helpT" class="font-bold text-base">Ayuda</h2><button type="button" id="helpX" class="border rounded px-3 py-2" aria-label="Cerrar">✕</button></div>
@@ -99,7 +101,7 @@
       <li>Elige una región o sección, o busca una clínica por nombre o municipio.</li>
       <li>Toca un número para ver sus médicos, consultorios y pacientes. Círculo = clínica; cuadro con + = hospital. El número es el de la unidad: 20 es la UMF 20.</li>
       <li>En el mapa de México, los círculos grandes son regiones. Toca una región o acércate para ver sus unidades.</li>
-      <li>En "Médicos mostrados" puedes elegir otra especialidad y ver qué unidades la tienen.</li>
+      <li>En "¿Qué tipo de médico eres?" elige tu especialidad: cambian los médicos, la historia y la estimación de cada unidad. También puedes ver varias a la vez.</li>
       <li>Marca tu punto de partida para ver distancias. El mapa de la Ciudad de México también calcula tiempos en transporte público.</li></ul></section>
     <section><h3 class="font-bold">¿Tienes un dato o una corrección?</h3><p class="mt-1">Avísame si algo cambió, si ves un error o si conoces información que ayude a mejorar el sitio.<!--CORREO--> Puedes <a class="underline" target="_blank" rel="noopener" href="https://github.com/Marvintron/imss-mapas/issues/new">escribir un mensaje público en GitHub</a> (requiere una cuenta gratuita). Incluye el nombre de la unidad y, si puedes, la fuente. No envíes datos de pacientes.</p></section>
     <section><h3 class="font-bold">De dónde sale la información</h3><ul class="list-disc pl-5 mt-1 space-y-1">
@@ -118,11 +120,13 @@
       <li>Al buscar una dirección, el texto se envía a OpenStreetMap.</li>
       <li>Es un proyecto personal, sin relación oficial con el IMSS ni con el SNTSS.</li></ul></section>
     <section id="news" tabindex="-1"><h3 class="font-bold">Novedades</h3><ul class="list-disc pl-5 mt-1 space-y-1">
+      <li><b>Versión 1.5</b> (23 de diciembre de 2026): Elige qué tipo de médico eres. Historia de médicos y pacientes de cada unidad desde 2011 y estimación para 2026.</li>
       <li><b>Versión 1.4</b> (23 de diciembre de 2026): IMSS-Bienestar e IMSS rural en el mapa de México. Actívalos en "Mostrar".</li>
       <li><b>Versión 1.3</b> (23 de diciembre de 2026): Contador de visitantes.</li>
       <li><b>Versión 1.2</b> (22 de diciembre de 2026): Número de versión y lista de novedades.</li>
       <li><b>Versión 1.1</b> (22 de diciembre de 2026): Todo en español. Círculos y cuadros numerados en todo México. El mapa de la CDMX empieza en el Zócalo.</li>
       <li><b>Versión 1.0</b> (22 de diciembre de 2026): Primera versión pública: mapa de México y mapa de la CDMX.</li></ul></section>
+    <section id="est26"><h3 class="font-bold">Historia y estimación 2026</h3><ul class="list-disc pl-5 mt-1 space-y-1"><li><b>Médicos:</b> Secretaría de Salud, 2012 a 2025. Se omiten 2014, porque repite los datos de 2013, y 2015, porque contó a los médicos de otra forma.</li><li><b>Pacientes:</b> <a class="underline" target="_blank" rel="noopener" href="https://www.imss.gob.mx/conoce-al-imss/memoria-estadistica-2025">Memoria Estadística 2025 del IMSS</a>, 2011 a 2025. Incluye a todos los adscritos a la clínica, tengan o no consultorio asignado.</li><li><b>Estimación:</b> compara cada unidad con lo que pasó en unidades parecidas de 2019 a 2025. Al probarla con 2023, 2024 y 2025, el número real cayó dentro del rango en 80 de cada 100 casos para médicos familiares y en 88 de cada 100 para las demás especialidades.</li><li><b>Límites:</b> distingue bastante bien qué unidades suben, pero apenas distingue cuáles bajan. En 2024 y 2025 el IMSS contrató más de lo que el método esperaba.</li><li><b>No es la probabilidad de una vacante.</b> Que suba el número sugiere contratación; que baje puede indicar una salida. Las vacantes no son públicas. Se actualizará cuando salgan los datos de 2026.</li></ul></section>
     <section><h3 class="font-bold">Contador de visitantes</h3><p class="mt-1">Cuenta desde el 23 de diciembre de 2026. Cada navegador se cuenta una vez, así que es un número aproximado. Usa un servicio externo gratuito, <a class="underline" target="_blank" rel="noopener" href="https://v2.jasoncameron.dev/abacus">Abacus</a>. No le mandamos tu nombre, tu dirección ni lo que buscas; como cualquier página, ese servicio puede ver tu dirección IP.</p></section>
   </div>
 </dialog>
@@ -1604,7 +1608,7 @@ const EXTRA = {}, SYS = { bienestar: { box: 'sB', n: 'IMSS-Bienestar', pin: 'B',
 const isOn = u => $(u.sys ? SYS[u.sys].box : 'sI').checked, col = u => u.sys ? SYS[u.sys].c : R[u.reg].c;
 const rank = u => custom() ? picked(u) : docs(u, u.sys ? 1 : 0); // these units have no médicos familiares, so they go by médicos generales
 const fetching = {};
-const loadSys = key => fetching[key] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${key}.js?v=1.4`; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => {
+const loadSys = key => fetching[key] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${key}.js?v=1.5`; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => {
   const { t, m, u: rows } = EXTRA[key];
   for (const [clues, name, reg, lvl, ti, mi, lat, lng, addr, d, [tot, beds, bU, res, pas, enf], approx] of rows) {
     const u = { sys: key, clues, name, reg, lvl, type: t[ti], mun: m[mi], lat, lng, addr, d, tot, beds, bU, res, pas, enf, approx, p: 0, yr: 25, load: null, cMF: d[0]?.[1] || 0, no: '', code: SYS[key].pin };
@@ -1653,7 +1657,7 @@ function popupSys(u) {
   <div><b>Médicos familiares:</b> ${mf}</div>
   ${custom() && picks.size ? `<div><b>Selección:</b> ${pickLine(u)}</div>` : ''}
   <div><b>Además:</b> ${docs(u, 2)} urgenciólogos · ${u.pas} pasantes de medicina · ${u.enf} de enfermería · ${u.beds} camas de hospital, ${u.bU} camas de urgencias</div>
-  ${u.tot ? allDocs(u) : '<div class="mt-1"><i>No reportó médicos de base ni contratados en 2025.</i></div>'}
+  ${u.tot ? allDocs(u) : '<div class="mt-1"><i>No reportó médicos de base ni contratados en 2025.</i></div>'}${histBlock(u)}
   <div class="mt-1">${u.addr ? esc(u.addr) + ', ' : ''}${u.mun}</div>${START ? `<div>a ${kmText(u)} de tu punto de partida, en línea recta</div>` : ''}
   ${u.approx ? `<div class="mt-1 p-2 rounded bg-amber-50 border border-amber-300"><b>Ubicación sin confirmar.</b> ${u.approx === 2 ? 'El punto marca solo el municipio.' : 'Viene del catálogo oficial.'} Confírmala antes de ir.</div>` : ''}
   ${links(u)}`;
@@ -1669,7 +1673,7 @@ function popup(u) {
   ${custom() && picks.size ? `<div><b>Selección:</b> ${pickLine(u)}</div>` : ''}
   <div><b>Además:</b> ${docs(u, 1)} médicos generales, ${docs(u, 2)} urgenciólogos · ${u.beds} camas de hospital, ${u.bU} camas de urgencias</div>
   ${u.p ? `<div><b>Pacientes:</b> ${num(u.p[1])}${u.load ? `, ${num(u.load)} por médico familiar` : ''}</div>` : ''}${u.yr < 25 ? '<div><i>Médicos de 2024. Esta clínica no aparece en el archivo de 2025.</i></div>' : ''}
-  ${allDocs(u)}
+  ${allDocs(u)}${histBlock(u)}
   <div class="mt-1">${u.addr}, ${u.mun}</div>${START ? `<div>a ${kmText(u)} de tu punto de partida, en línea recta</div>` : ''}
   ${u.approx ? '<div class="mt-1 p-2 rounded bg-amber-50 border border-amber-300"><b>Ubicación sin confirmar.</b> Revísala en Google Maps antes de ir.</div>' : ''}
   <a class="inline-block mt-2 font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${place(u)}">Google Maps</a>${START ? ` · <a class="font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${START.lat},${START.lng}&destination=${place(u)}">Ruta de ida</a>` : ''}${u.cd ? ' · <a class="font-bold underline" href="cdmx.html">Tiempos de viaje</a>' : ''}`;
@@ -1703,24 +1707,27 @@ function drawPins() {
     put([u.lat, u.lng], text, col(u), (u.lvl > 1 ? 'h ' : '') + (u.approx ? 'a' : ''), u.name, z >= 11 ? 62 : 22, () => markers.get(u).openPopup());
   }
 }
+// Growth 2016 to 2025 of the chosen doctor type, over the units that reported in both years
+const growth = id => { if (!HIST) return null; const i = [...picks][0] ?? 0, a = HIST.y.indexOf(2016), z = HIST.y.length - 1; let x = 0, y = 0; for (const u of R[id].units) { const v = !u.sys && HIST.doc[u.clues]?.[i]; if (v && v[a] != null && v[z] != null) { x += v[a]; y += v[z]; } } return x >= 5 ? y / x - 1 : null; };
+const growText = id => { const g = $('sI').checked && picks.size === 1 ? growth(id) : null; return g == null ? '' : `<br>Desde 2016: ${g >= 0 ? '+' : '−'}${Math.abs(100 * g).toFixed(0)}% ${DOCS[[...picks][0]].toLowerCase()}`; };
 function refresh(fit) {
   const q = plain($('q').value.trim()).split(/\s+/).filter(Boolean);
   const base = UNITS.filter(u => isOn(u) && $('k' + u.lvl).checked && (!$('cMF').checked || u.cMF) && specOk(u) && q.every(w => u.key.includes(w)));
   shown = base.filter(u => !region || u.reg === region);
   if (sort === 'km' && !START) sort = 'docs';
-  shown.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'es', { numeric: true }) : sort === 'km' ? a.km - b.km : sort === 'load' ? (a.load ?? 1e9) - (b.load ?? 1e9) : rank(b) - rank(a));
+  shown.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'es', { numeric: true }) : sort === 'km' ? a.km - b.km : sort === 'up' ? upOf(b) - upOf(a) || rank(b) - rank(a) : sort === 'load' ? (a.load ?? 1e9) - (b.load ?? 1e9) : rank(b) - rank(a));
   document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === sort));
   on = new Set(shown); dots.clearLayers(); for (const u of [...shown].sort((a, b) => rank(b) - rank(a))) { styleDot(u); markers.get(u).addTo(dots); }
   for (const [id, a] of areas) a.setStyle({ fillOpacity: !region ? .13 : id === region ? .1 : .02, weight: id === region ? 3 : 1.5, opacity: !region || id === region ? 1 : .35 });
   const imss = $('sI').checked, tally = u => custom() ? picked(u) : docs(u, imss ? 0 : 1); // default count: familiares, or generales when only the other systems are shown
   const per = {}; for (const u of base) { const p = per[u.reg] ??= [0, 0]; p[0]++; p[1] += tally(u); }
   if (!region && !q.length) { // country view: one row per region
-    const l = REGIONS.map(r => ({ r, n: per[r.id]?.[0] || 0, d: per[r.id]?.[1] || 0 })).filter(x => x.n).sort((a, b) => sort === 'name' || sort === 'km' ? a.r.n.localeCompare(b.r.n, 'es') : sort === 'load' ? a.r.load - b.r.load : b.d - a.d);
+    const l = REGIONS.map(r => ({ r, n: per[r.id]?.[0] || 0, d: per[r.id]?.[1] || 0 })).filter(x => x.n).sort((a, b) => sort === 'name' || sort === 'km' ? a.r.n.localeCompare(b.r.n, 'es') : sort === 'load' ? a.r.load - b.r.load : sort === 'up' ? (growth(b.r.id) ?? -9) - (growth(a.r.id) ?? -9) : b.d - a.d);
     $('count').textContent = `${num(shown.length)} unidades en ${l.length} regiones`;
-    $('list').innerHTML = l.map(({ r, n, d }) => `<li><button data-r="${r.id}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-white text-xs font-bold" style="background:${r.c}">${r.id}</span><span class="grow min-w-0"><b class="block text-sm">${r.n}</b><span class="block text-xs text-slate-600">${imss ? `SNTSS ${r.sn} · ` : ''}${num(n)} unidades${imss ? `<br>${num(r.load)} pacientes por médico familiar` : ''}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${num(d)}</b><br>${custom() ? 'médicos' : imss ? 'médicos<br>familiares' : 'médicos<br>generales'}</span></button></li>`).join('');
+    $('list').innerHTML = l.map(({ r, n, d }) => `<li><button data-r="${r.id}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-white text-xs font-bold" style="background:${r.c}">${r.id}</span><span class="grow min-w-0"><b class="block text-sm">${r.n}</b><span class="block text-xs text-slate-600">${imss ? `SNTSS ${r.sn} · ` : ''}${num(n)} unidades${imss && !custom() ? `<br>${num(r.load)} pacientes por médico familiar` : ''}${growText(r.id)}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${num(d)}</b><br>${custom() ? 'médicos' : imss ? 'médicos<br>familiares' : 'médicos<br>generales'}</span></button></li>`).join('');
   } else {
     $('count').textContent = `${num(shown.length)} unidad${shown.length === 1 ? '' : 'es'}${region ? ' en ' + R[region].n : ''}`;
-    $('list').innerHTML = shown.slice(0, 150).map(u => `<li><button data-u="${UNITS.indexOf(u)}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-10 h-8 grid place-items-center text-xs font-bold ${u.lvl > 1 ? 'rounded-md' : 'rounded-full'}" style="${u.approx ? `color:${col(u)};border:2px dashed ${col(u)}` : `color:#fff;background:${col(u)}`}">${u.lvl > 1 ? '+' : ''}${u.sys ? u.code : u.no || (u.lvl > 1 ? '' : '•')}</span><span class="grow min-w-0"><b class="block text-sm truncate">${esc(u.name)}</b><span class="block text-xs text-slate-600">${u.mun}${region ? '' : ' · ' + R[u.reg].n} · ${u.sys ? u.type : LEVEL[u.lvl]}${START ? ' · ' + kmText(u) : ''}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : u.load ? `<br>${num(u.load)} pacientes por médico familiar` : ''}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${rank(u)}</b><br>${custom() ? 'médicos' : u.sys ? 'generales' : 'MF'}<br>${u.sys ? u.d[1]?.[1] || 0 : u.cMF} consult.</span></button></li>`).join('') + (shown.length > 150 ? `<li class="p-3 text-xs">${num(shown.length - 150)} más. Elige una región o busca para acortar la lista.</li>` : '') || '<li class="p-4 text-sm">Sin resultados. Borra la búsqueda o activa otro filtro.</li>';
+    $('list').innerHTML = shown.slice(0, 150).map(u => `<li><button data-u="${UNITS.indexOf(u)}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-10 h-8 grid place-items-center text-xs font-bold ${u.lvl > 1 ? 'rounded-md' : 'rounded-full'}" style="${u.approx ? `color:${col(u)};border:2px dashed ${col(u)}` : `color:#fff;background:${col(u)}`}">${u.lvl > 1 ? '+' : ''}${u.sys ? u.code : u.no || (u.lvl > 1 ? '' : '•')}</span><span class="grow min-w-0"><b class="block text-sm truncate">${esc(u.name)}</b><span class="block text-xs text-slate-600">${u.mun}${region ? '' : ' · ' + R[u.reg].n} · ${u.sys ? u.type : LEVEL[u.lvl]}${START ? ' · ' + kmText(u) : ''}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : u.load ? `<br>${num(u.load)} pacientes por médico familiar` : ''}${upOf(u) >= 0 ? `<br>2026: ${upOf(u)}% de subir` : ''}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${rank(u)}</b><br>${custom() ? 'médicos' : u.sys ? 'generales' : 'MF'}<br>${u.sys ? u.d[1]?.[1] || 0 : u.cMF} consult.</span></button></li>`).join('') + (shown.length > 150 ? `<li class="p-3 text-xs">${num(shown.length - 150)} más. Elige una región o busca para acortar la lista.</li>` : '') || '<li class="p-4 text-sm">Sin resultados. Borra la búsqueda o activa otro filtro.</li>';
   }
   if (fit) fitAll(); for (const u of shown) styleDot(u); drawPins();
 }
@@ -1809,6 +1816,44 @@ $('specList').onchange = e => { const i = +e.target.dataset.doc, first = !custom
 $('only').onchange = $('how').onchange = () => refresh(true);
 $('specReset').onclick = () => { picks.clear(); picks.add(0); $('only').checked = false; drawSpec(); refresh(true); };
 drawSpec();
+// ---- Doctor type, history and 2026 estimate
+const MINE = {0:'Medicina familiar',1:'Medicina general',2:'Urgencias',3:'Alergología',4:'Anatomía patológica',5:'Anestesiología',6:'Angiología',7:'Cardiología',8:'Cirugía general',9:'Cirugía plástica',10:'Dermatología',11:'Endocrinología',12:'Epidemiología',13:'Gastroenterología',14:'Genética',15:'Geriatría',16:'Ginecoobstetricia',17:'Hematología',18:'Infectología',19:'Medicina interna',20:'Nefrología',21:'Neumología',22:'Neurología',23:'Odontología',24:'Odontología de especialidad',25:'Oftalmología',26:'Oncología',27:'Ortopedia',28:'Otorrinolaringología',29:'Otra especialidad',30:'Pediatría',31:'Proctología',32:'Psiquiatría',33:'Radiología',34:'Rehabilitación',35:'Reumatología',36:'Traumatología y ortopedia',37:'Urología'};
+let HIST = null;
+const mineId = u => u?.sys && !custom() ? 1 : [...picks][0] ?? 0, cluesOf = u => u.clues || HIST.cd[u.num];
+const estOf = u => HIST?.est[cluesOf(u)]?.[mineId(u)], upOf = u => estOf(u)?.[2] ?? -1;
+const syncMine = () => { $('mine').value = picks.size === 1 ? [...picks][0] : 'x'; };
+$('mine').innerHTML = Object.entries(MINE).filter(([i]) => UNITS.some(u => isOn(u) && docs(u, i))).sort((a, b) => (b[0] < 2) - (a[0] < 2) || (a[0] < 2 ? a[0] - b[0] : a[1].localeCompare(b[1], 'es'))).map(([i, n]) => `<option value="${i}">${n}</option>`).join('') + '<option value="x" disabled>Varias (elige abajo)</option>';
+$('mine').onchange = () => { const i = +$('mine').value; picks.clear(); picks.add(i); $('only').checked = i > 0; map.closePopup(); drawSpec(); refresh(true); };
+$('specList').addEventListener('change', syncMine); $('specReset').addEventListener('click', syncMine);
+function chart(ys, v, c, est, name) { // bars by year; a missing year stays empty
+  const W = 236, H = 64, n = ys.at(-1) - ys[0] + 1 + (est ? 1 : 0), w = W / n, top = Math.max(1, ...v.map(x => x ?? 0), est ? est[1] : 0), y = x => 12 + (H - 12) * (1 - x / top), at = i => (ys[i] - ys[0]) * w;
+  const said = ys.map((q, i) => v[i] == null ? '' : `${q}: ${num0(v[i])}`).filter(Boolean).join(', '), ends = [v.findIndex(x => x != null), v.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H + 13}" class="w-full mt-1" role="img" aria-label="${name}. ${said}${est ? `. Estimación 2026: de ${est[0]} a ${est[1]}` : ''}">${v.map((x, i) => x == null ? '' : `<rect x="${at(i) + 1}" y="${y(x)}" width="${w - 2}" height="${Math.max(1, H - y(x))}" fill="${c}"><title>${ys[i]}: ${num0(x)}</title></rect>${ends.includes(i) ? `<text x="${at(i) + w / 2}" y="${y(x) - 2}" font-size="9" text-anchor="${i === ends[0] ? 'start' : est ? 'middle' : 'end'}" dx="${i === ends[0] ? -w / 2 : est ? 0 : w / 2}">${num0(x)}</text>` : ''}`).join('')}${est ? `<rect x="${at(v.length - 1) + w + 1}" y="${y(est[1])}" width="${w - 2}" height="${Math.max(3, y(est[0]) - y(est[1]))}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 2"><title>2026: de ${est[0]} a ${est[1]}</title></rect>` : ''}<line x2="${W}" y1="${H}" y2="${H}" stroke="#94a3b8"/><text y="${H + 10}" font-size="9">${ys[0]}</text><text x="${W}" y="${H + 10}" font-size="9" text-anchor="end">${est ? '2026 est.' : ys.at(-1)}</text></svg>`;
+}
+const num0 = x => Math.round(x).toLocaleString('en-US');
+function histBlock(u) {
+  if (!HIST) return '<div class="mt-1 text-xs">Cargando la historia…</div>';
+  const i = mineId(u), name = MINE[i], id = cluesOf(u), now = docs(u, i), box = (sum, body) => `<details class="mt-1" data-hist><summary class="cursor-pointer font-bold underline">${sum}</summary>${body}</details>`;
+  if (u.sys === 'rural') return '<div class="mt-1 text-xs">Sin historia comparable: sus códigos cambiaron en 2025.</div>';
+  if (u.sys) { const b = HIST.b24[id]; if (b === 0) return '<div class="mt-1 text-xs">Sin dato de 2024 para comparar.</div>'; const was = b && i in b ? b[i] : now; return `<div class="mt-1"><b>${name}:</b> ${was} en 2024 → ${now} en 2025 <span class="text-xs">(no hay años anteriores comparables)</span></div>`; }
+  const v = HIST.doc[id]?.[i], e = estOf(u), p = HIST.pat[id];
+  if (!v && !p) return '<div class="mt-1 text-xs">Sin historia pública para esta unidad.</div>';
+  let body = '';
+  if (v) body += `<div class="mt-1 text-xs font-bold">${name}: médicos por año</div>${chart(HIST.y, v, '#0f766e', e, name)}`; else body += `<div class="mt-1 text-xs">${name}: ninguno registrado desde 2012.</div>`;
+  if (e) body += `<div class="text-xs"><b>2026:</b> entre ${e[0]} y ${e[1]} médicos. Subir: ${e[2]}% · Bajar: ${e[3]}% (menos confiable).</div>`;
+  if (p) { const ys = p.map((_, k) => 2011 + k), jump = p.some((x, k) => k > 4 && x > 3000 && p[k - 1] && (x / p[k - 1] > 1.35 || x / p[k - 1] < .7));
+    body += `<div class="mt-1 text-xs font-bold">Pacientes adscritos por año</div>${chart(ys, p, '#64748b', null, 'Pacientes')}${jump ? '<div class="text-xs">Tiene saltos bruscos, quizá por cambios de registro o de adscripción.</div>' : ''}`; }
+  body += `<button type="button" class="underline text-xs" onclick="$('help').showModal();$('est26').scrollIntoView()">Cómo se calcula. No es la probabilidad de una vacante.</button>`;
+  return box(`Historia y 2026${e ? `: ${e[2]}% de subir` : ''}`, body);
+}
+map.getContainer().addEventListener('toggle', ev => { // an opened chart makes the popup taller: bring it back into view
+  const el = map._popup?.getElement(); if (!el) return; const box = el.querySelector('.leaflet-popup-content'), room = map.getSize().y - (innerWidth < 768 ? 66 : 8) - 44;
+  box.style.maxHeight = room + 'px'; box.style.overflowY = 'auto'; // taller than the screen: scroll inside
+  if (ev.target.open && box.scrollHeight > room) box.scrollTop += ev.target.getBoundingClientRect().top - box.getBoundingClientRect().top - 8; map._popup._updatePosition(); // update() would redraw the text and close the chart
+  const m = map.getContainer().getBoundingClientRect(), b = el.getBoundingClientRect(), gap = innerWidth < 768 ? 66 : 8, dy = b.top < m.top + gap ? b.top - m.top - gap : b.bottom > m.bottom - 8 ? b.bottom - m.bottom + 8 : 0;
+  if (dy) map.panBy([0, dy], { animate: false });
+}, true);
+{ const s = document.createElement('script'); s.src = 'historial.js?v=1.5'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); }; document.head.append(s); }
 
 map.fitBounds(MEXICO, { animate: false }); refresh(true);
 if (location.hash === '#bienestar-cdmx') { // link from the Mexico City map
@@ -1821,6 +1866,7 @@ const showPopup = p => {
   const d = [push(b.left - m.left - 8, b.right - m.right + 8), push(b.top - m.top - top, b.bottom - m.bottom + 12)];
   if (d[0] || d[1]) map.panBy(d, { animate: false });
 };
+map.on('popupopen popupclose', () => setTimeout(() => $('key').classList.toggle('invisible', !!map._popup?.isOpen()), 0));
 map.on('popupopen', e => { showPopup(e.popup); setTimeout(() => map.hasLayer(e.popup) && showPopup(e.popup), 50); }); new ResizeObserver(() => { map.invalidateSize(); drawPins(); }).observe($('map'));
 document.querySelector('.leaflet-control-layers-toggle').title = 'Capas';
 </script>

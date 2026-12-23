@@ -6,13 +6,14 @@ Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y
 
 - `index.html`: los 32 estados, 37 regiones y 1,454 unidades. Con un interruptor también muestra IMSS-Bienestar (9,316 unidades) e IMSS rural (3,740).
 - `bienestar.js` y `rural.js`: esas dos listas. Solo se descargan al activarlas.
+- `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a 2025) y estimación para 2026.
 - `cdmx.html`: Ciudad de México, con tiempos en transporte público desde cualquier punto de partida, turnos, escuelas cercanas y escuelas de la UNAM.
 
 Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en la rama `main`.
 
 ## Fuentes
 - Médicos, consultorios y camas: Secretaría de Salud, Recursos en Salud Sectorial, 31 de diciembre de 2025
-- Pacientes: datos abiertos del IMSS, noviembre de 2024
+- Pacientes: datos abiertos del IMSS, noviembre de 2024; por año, Memoria Estadística 2025 del IMSS, cuadro II.16
 - Ubicaciones: DENUE del INEGI, colaboradores de OpenStreetMap (ODbL) y catálogo CLUES de la Secretaría de Salud
 - Transporte de la Ciudad de México: horarios oficiales GTFS
 - Contornos de las regiones: Natural Earth

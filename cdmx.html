@@ -36,7 +36,7 @@
 <aside id="side" class="fixed md:static inset-y-0 left-0 z-[1100] w-[88vw] max-w-[380px] shrink-0 bg-white shadow-xl flex flex-col overflow-y-auto transition-transform -translate-x-full md:translate-x-0" aria-label="Unidades y filtros">
   <div class="p-3 border-b space-y-2">
     <div class="flex items-start justify-between gap-2">
-      <h1 class="font-bold text-base leading-tight">IMSS CDMX <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.4, ver novedades">v1.4</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span id="sub" class="font-normal text-xs text-slate-600"></span></h1>
+      <h1 class="font-bold text-base leading-tight">IMSS CDMX <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.5, ver novedades">v1.5</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span id="sub" class="font-normal text-xs text-slate-600"></span></h1>
       <button id="close" class="md:hidden px-3 py-2 rounded border" aria-label="Cerrar lista">✕</button>
     </div>
     <div class="rounded border border-amber-300 bg-amber-50 p-2 space-y-2" lang="es">
@@ -81,8 +81,10 @@
       <label class="flex items-center gap-2 py-1"><input type="checkbox" id="near" class="w-4 h-4">Solo ≤ 30 min</label>
       <label class="flex items-center gap-2 py-1"><input type="checkbox" id="noUrg" class="w-4 h-4">Sin camas de urgencias</label>
     </div>
-    <div data-only="clinics"><details id="spec" class="rounded border border-slate-300 text-sm">
-      <summary class="px-2 py-2 cursor-pointer">Médicos mostrados: <b id="specSum">Médicos familiares</b></summary>
+    <div data-only="clinics"><label class="block text-xs font-bold mb-2">¿Qué tipo de médico eres?
+      <select id="mine" class="block w-full mt-1 border border-slate-400 rounded px-2 py-2 text-sm font-normal bg-white"></select></label>
+    <details id="spec" class="rounded border border-slate-300 text-sm">
+      <summary class="px-2 py-2 cursor-pointer">Ver varias especialidades: <b id="specSum">Médicos familiares</b></summary>
       <div class="p-2 border-t space-y-2">
         <div id="specList" class="grid grid-cols-2 gap-x-2 max-h-52 overflow-y-auto text-xs"></div>
         <label class="flex items-center gap-2 py-1 text-xs"><input type="checkbox" id="only" class="w-4 h-4">Solo unidades con <select id="how" class="border border-slate-400 rounded px-1 py-1"><option value="some">alguna de estas</option><option value="every">todas estas</option></select></label>
@@ -102,7 +104,7 @@
       <button class="tog border rounded px-2 py-2" id="tSub" aria-pressed="false">Color por subdelegación</button>
     </div>
     <div id="legend" class="hidden text-xs flex flex-wrap gap-x-3 gap-y-1"></div>
-    <div class="flex items-center justify-between text-xs">
+    <div class="flex flex-wrap gap-1 items-center justify-between text-xs">
       <span id="count" aria-live="polite" class="font-semibold"></span>
       <span data-only="unam" class="hidden flex gap-1" role="group" aria-label="Ordenar escuelas de la UNAM">
         <button class="tog border rounded px-2 py-2" data-usort="go" aria-pressed="true">Tiempo</button>
@@ -118,6 +120,7 @@
         <button class="tog border rounded px-2 py-2" data-sort="minutes" aria-pressed="true">Tiempo</button>
         <button class="tog border rounded px-2 py-2" data-sort="km" aria-pressed="false">km</button>
         <button class="tog border rounded px-2 py-2" data-sort="odds" aria-pressed="false">Prob.</button>
+        <button class="tog border rounded px-2 py-2" data-sort="up" aria-pressed="false" title="Mayor probabilidad de subir en 2026">Sube</button>
         <button class="tog border rounded px-2 py-2" data-sort="num" aria-pressed="false">#</button>
       </span>
     </div>
@@ -155,7 +158,7 @@
       <li>Elige una región o sección, o busca una clínica por nombre o municipio.</li>
       <li>Toca un número para ver sus médicos, consultorios y pacientes. Círculo = clínica; cuadro con + = hospital. El número es el de la unidad: 20 es la UMF 20.</li>
       <li>En el mapa de México, los círculos grandes son regiones. Toca una región o acércate para ver sus unidades.</li>
-      <li>En "Médicos mostrados" puedes elegir otra especialidad y ver qué unidades la tienen.</li>
+      <li>En "¿Qué tipo de médico eres?" elige tu especialidad: cambian los médicos, la historia y la estimación de cada unidad. También puedes ver varias a la vez.</li>
       <li>Marca tu punto de partida para ver distancias. El mapa de la Ciudad de México también calcula tiempos en transporte público.</li></ul></section>
     <section><h3 class="font-bold">¿Tienes un dato o una corrección?</h3><p class="mt-1">Avísame si algo cambió, si ves un error o si conoces información que ayude a mejorar el sitio.<!--CORREO--> Puedes <a class="underline" target="_blank" rel="noopener" href="https://github.com/Marvintron/imss-mapas/issues/new">escribir un mensaje público en GitHub</a> (requiere una cuenta gratuita). Incluye el nombre de la unidad y, si puedes, la fuente. No envíes datos de pacientes.</p></section>
     <section><h3 class="font-bold">De dónde sale la información</h3><ul class="list-disc pl-5 mt-1 space-y-1">
@@ -174,11 +177,13 @@
       <li>Al buscar una dirección, el texto se envía a OpenStreetMap.</li>
       <li>Es un proyecto personal, sin relación oficial con el IMSS ni con el SNTSS.</li></ul></section>
     <section id="news" tabindex="-1"><h3 class="font-bold">Novedades</h3><ul class="list-disc pl-5 mt-1 space-y-1">
+      <li><b>Versión 1.5</b> (23 de diciembre de 2026): Elige qué tipo de médico eres. Historia de médicos y pacientes de cada unidad desde 2011 y estimación para 2026.</li>
       <li><b>Versión 1.4</b> (23 de diciembre de 2026): IMSS-Bienestar e IMSS rural en el mapa de México. Actívalos en "Mostrar".</li>
       <li><b>Versión 1.3</b> (23 de diciembre de 2026): Contador de visitantes.</li>
       <li><b>Versión 1.2</b> (22 de diciembre de 2026): Número de versión y lista de novedades.</li>
       <li><b>Versión 1.1</b> (22 de diciembre de 2026): Todo en español. Círculos y cuadros numerados en todo México. El mapa de la CDMX empieza en el Zócalo.</li>
       <li><b>Versión 1.0</b> (22 de diciembre de 2026): Primera versión pública: mapa de México y mapa de la CDMX.</li></ul></section>
+    <section id="est26"><h3 class="font-bold">Historia y estimación 2026</h3><ul class="list-disc pl-5 mt-1 space-y-1"><li><b>Médicos:</b> Secretaría de Salud, 2012 a 2025. Se omiten 2014, porque repite los datos de 2013, y 2015, porque contó a los médicos de otra forma.</li><li><b>Pacientes:</b> <a class="underline" target="_blank" rel="noopener" href="https://www.imss.gob.mx/conoce-al-imss/memoria-estadistica-2025">Memoria Estadística 2025 del IMSS</a>, 2011 a 2025. Incluye a todos los adscritos a la clínica, tengan o no consultorio asignado.</li><li><b>Estimación:</b> compara cada unidad con lo que pasó en unidades parecidas de 2019 a 2025. Al probarla con 2023, 2024 y 2025, el número real cayó dentro del rango en 80 de cada 100 casos para médicos familiares y en 88 de cada 100 para las demás especialidades.</li><li><b>Límites:</b> distingue bastante bien qué unidades suben, pero apenas distingue cuáles bajan. En 2024 y 2025 el IMSS contrató más de lo que el método esperaba.</li><li><b>No es la probabilidad de una vacante.</b> Que suba el número sugiere contratación; que baje puede indicar una salida. Las vacantes no son públicas. Se actualizará cuando salgan los datos de 2026.</li></ul></section>
     <section><h3 class="font-bold">Contador de visitantes</h3><p class="mt-1">Cuenta desde el 23 de diciembre de 2026. Cada navegador se cuenta una vez, así que es un número aproximado. Usa un servicio externo gratuito, <a class="underline" target="_blank" rel="noopener" href="https://v2.jasoncameron.dev/abacus">Abacus</a>. No le mandamos tu nombre, tu dirección ni lo que buscas; como cualquier página, ese servicio puede ver tu dirección IP.</p></section>
   </div>
 </dialog>
@@ -489,7 +494,13 @@ const UNITS = [
 // Two cross-checks use filled consultorios (both shifts) and assigned patients instead of doctors. They only cover clinics.
 const share = (u, f) => f(u) / UNITS.filter(x => x.section === u.section).reduce((t, x) => t + f(x), 0);
 for (const u of UNITS) { u.odds = share(u, x => x.mf); u.oddsC = share(u, x => (x.m || 0) + (x.v || 0)); u.oddsP = share(u, x => x.pts || 0); }
-const range = u => { const a = u.umf ? [u.odds, u.oddsC, u.oddsP] : [u.odds], lo = pct(Math.min(...a)), hi = pct(Math.max(...a)); return lo === hi ? lo : `${lo.replace('%', '')}–${hi}`; };
+let oddsFor = '0';
+function setOdds() { // called on every refresh
+  const k = [...picks].sort().join(); if (k === oddsFor) return; oddsFor = k; const mf = !custom(), part = (u, f) => share(u, f) || 0;
+  for (const u of UNITS) { u.odds = part(u, mf ? x => x.mf : picked); u.oddsC = mf ? part(u, x => (x.m || 0) + (x.v || 0)) : u.odds; u.oddsP = mf ? part(u, x => x.pts || 0) : u.odds; }
+  compare();
+}
+const range = u => { const a = u.umf && oddsFor === '0' ? [u.odds, u.oddsC, u.oddsP] : [u.odds], lo = pct(Math.min(...a)), hi = pct(Math.max(...a)); return lo === hi ? lo : `${lo.replace('%', '')}–${hi}`; };
 const clock = m => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`; };
 // Leave home: check-in minus the trip and a 10-minute cushion, rounded down to 5 minutes.
 const NO = 250, mins = v => v >= NO ? 'más de 3 h' : v + ' min'; // NO or more: the timetable has no trip under about 3 hours
@@ -670,10 +681,10 @@ function popup(u) {
   <div class="my-1 flex flex-wrap gap-1 text-[11px] font-bold text-white"><span class="px-2 py-0.5 rounded" style="background:${SEC[u.section].c}">${SEC[u.section].n}</span><span class="px-2 py-0.5 rounded bg-slate-700">${level(u)}</span></div>
   <div><b>SNTSS:</b> Sección ${SEC[u.section].sn}</div>
   <table class="w-full my-1 text-xs"><tr class="text-left"><th>Turno</th><th>Sal a las</th><th>Regresas a las</th></tr>${Object.entries(SHIFTS).map(([k, x]) => { const [go, back] = TRIPS[u.num].slice(x.i, x.i + 2); return `<tr class="border-t ${k === shift ? 'bg-amber-50 font-bold' : ''}"><td class="pr-1">${x.n}</td><td class="pr-1">${go >= NO ? 'Sin ruta en horarios' : `${clock(leaveBy(u, x))} (${go} min)`}</td><td>${back >= NO ? 'Sin ruta en horarios' : `~${clock(x.off + back)} (${back} min)`}</td></tr>`; }).join('')}</table>
-  <div><b>${range(u)}</b> de probabilidad si te asignan a la ${u.section} · a ${u.km.toFixed(1)} km</div>
+  <div><b>${range(u)}</b> de probabilidad si te asignan a la ${u.section}${custom() && picks.size ? ` (${pickNames().toLowerCase()})` : ''} · a ${u.km.toFixed(1)} km</div>
   <div class="mt-1"><b>Médicos:</b> ${u.mf} médicos familiares${u.mf21 != null ? ` (${u.mf21} en 2021)` : ''}, ${u.mg} generales, ${u.urgDocs} urgenciólogos</div>
   <div><b>Consultorios:</b> ${u.cMF} medicina familiar, ${u.cU} urgencias · <b>Camas de urgencias:</b> ${u.bU}</div>${u.bU && !u.hosp ? `<div><i>Estas camas probablemente son de Atención Médica Continua. ${u.mg ? 'Puede que la cubran médicos generales' : 'No hay médicos generales registrados, así que puede que la cubran médicos familiares'}.</i></div>` : ''}
-  ${custom() && picks.size ? `<div><b>Selección:</b> ${pickLine(u)}</div>` : ''}${allDocs(u)}
+  ${custom() && picks.size ? `<div><b>Selección:</b> ${pickLine(u)}</div>` : ''}${allDocs(u)}${histBlock(u)}
   ${u.pts ? `<div><b>Pacientes:</b> ${u.pts.toLocaleString('en-US')}, ${Math.round(u.load).toLocaleString('en-US')} por médico familiar · <b>Consultorios por turno:</b> ${u.m} matutinos, ${u.v} vespertinos</div>` : u.umf ? '<div><b>Pacientes:</b> ninguno asignado a un consultorio en nov. 2024; pregunta si tiene consulta normal.</div>' : ''}
   <div class="mt-1">${u.address}</div>${u.subdel ? `<div><b>Subdelegación:</b> ${u.subdel}</div>` : ''}
   ${u.urg ? `<div class="mt-1 p-2 rounded bg-amber-50 border border-amber-300"><b>Urgencias:</b> ${u.urg}</div>` : ''}
@@ -717,18 +728,18 @@ map.on('click', e => picking ? setStart({ name: 'Punto en el mapa', lat: e.latln
 function drawList() {
   $('list').innerHTML = shown.map(u => u.unam ? unamRow(u) : u.school ? schoolRow(u) : `<li><button data-n="${u.num}" class="w-full text-left p-3 flex gap-3 items-center hover:bg-slate-100 ${u === selected ? 'bg-amber-50' : ''}">
     <span class="w-8 h-8 shrink-0 grid place-items-center text-white text-xs font-bold ${u.hosp ? 'rounded-md' : 'rounded-full'}" style="background:${color(u)}">${u.hosp ? '+' : ''}${u.no}</span>
-    <span class="grow min-w-0"><b class="block text-sm truncate">${u.name}</b><span class="block text-xs text-slate-600">${u.section} · SNTSS ${SEC[u.section].sn} · ${level(u)} · ${u.alcaldia} · ${u.km.toFixed(1)} km<br>${u.minutes >= NO ? 'Sin ruta en horarios; revisa la ruta en vivo' : `Sal antes de las ${clock(u.leave)}`}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : ''}</span></span>
+    <span class="grow min-w-0"><b class="block text-sm truncate">${u.name}</b><span class="block text-xs text-slate-600">${u.section} · SNTSS ${SEC[u.section].sn} · ${level(u)} · ${u.alcaldia} · ${u.km.toFixed(1)} km<br>${u.minutes >= NO ? 'Sin ruta en horarios; revisa la ruta en vivo' : `Sal antes de las ${clock(u.leave)}`}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : ''}${upOf(u) >= 0 ? `<br>2026: ${upOf(u)}% de subir` : ''}</span></span>
     <span class="text-right text-xs shrink-0"><b class="text-sm">${mins(u.minutes)}</b> ida<br>${mins(u.back)} regreso<br>${range(u)} prob.</span></button></li>`).join('')
     || '<li class="p-4 text-sm">Sin resultados. Borra la búsqueda o activa otro filtro.</li>';
 }
 function fitAll() { if (shown.length) map.fitBounds(L.latLngBounds([HOME, ...shown.map(u => [u.lat, u.lng])]), { padding: innerWidth < 768 ? [22, 22] : [45, 45], animate: false }); }
-function refresh(fit) {
+function refresh(fit) { setOdds();
   const q = plain($('q').value.trim());
   const schools = mode !== 'clinics';
   shown = mode === 'unam' ? UNAM.filter(x => !q || plain([x.name, x.addr, x.col, 'UNAM'].join(' ')).includes(q)).sort((a, b) => a[usort] - b[usort]) : schools ? SCHOOLS.filter(x => $('e' + x.lev).checked && $(x.pub ? 'ePub' : 'ePri').checked && (!$('eDrop').checked || fits(x, 'drop')) && (!$('ePick').checked || fits(x, 'pick'))
     && (!q || plain([x.name, x.col, x.addr, LEV[x.lev].n, ...x.sh.map(s => s.cct)].join(' ')).includes(q))).sort((a, b) => a.lev.localeCompare(b.lev) || (esort === 'km' ? a.km - b.km : esort === 'six' ? (a.six ?? 99) - (b.six ?? 99) : (b[esort] ?? -1) - (a[esort] ?? -1)) || a.km - b.km)
     : UNITS.filter(u => $('s' + u.section).checked && (u.umf && $('kU').checked || u.hosp && $('kH').checked) && (!$('near').checked || u.minutes <= 30) && (!$('noUrg').checked || !u.bU) && specOk(u)
-    && (!q || plain([u.name, u.code, u.address, u.alcaldia, u.subdel, level(u), 'SNTSS Sección ' + SEC[u.section].sn].join(' ')).includes(q))).sort((a, b) => (sort === 'odds' ? b.odds - a.odds : sort === 'num' ? (parseInt(a.no) || 999) - (parseInt(b.no) || 999) : a[sort] - b[sort]) || a.num - b.num);
+    && (!q || plain([u.name, u.code, u.address, u.alcaldia, u.subdel, level(u), 'SNTSS Sección ' + SEC[u.section].sn].join(' ')).includes(q))).sort((a, b) => (sort === 'odds' ? b.odds - a.odds : sort === 'up' ? upOf(b) - upOf(a) : sort === 'num' ? (parseInt(a.no) || 999) - (parseInt(b.no) || 999) : a[sort] - b[sort]) || a.num - b.num);
   if (selected && !shown.includes(selected)) { selected = null; ruler.clearLayers(); }
   for (const [u, m] of markers) shown.includes(u) ? m.addTo(map) : m.remove();
   for (const s of ALL) !schools && on('tShade') && $('s' + s).checked ? zones[s].addTo(shade) : zones[s].remove();
@@ -756,7 +767,7 @@ function compare() {
   const w = u => `${mins(u.minutes)} (${u.code})`;
   $('cmp').innerHTML = `<p class="mb-2"><b>Turno ${SHIFTS[shift].n.toLowerCase()}, ${SHIFTS[shift].t}</b> Los promedios y los peores casos son viajes de ida.</p><table class="w-full"><tr><th></th><th class="text-left text-teal-700">36 Noreste</th><th class="text-left text-indigo-600">35 Noroeste</th><th class="text-left text-amber-700">37 Suroeste</th><th class="text-left text-pink-700">38 Sureste</th></tr>
     ${row('Sección SNTSS', s => SEC[s.all[0].section].sn)}${row('Promedio, UMF', s => s.avg(s.umf) + ' min')}${row('Promedio, hospitales generales', s => s.avg(s.gen) + ' min')}${row('Promedio, todas', s => s.avg(s.both) + ' min')}
-    ${row('UMF más lejana', s => w(s.worst(s.umf)))}${row('Hospital más lejano', s => w(s.worst(s.gen)))}${row('Médicos familiares', s => s.all.reduce((t, u) => t + u.mf, 0))}${row('Urgenciólogos', s => s.all.reduce((t, u) => t + u.urgDocs, 0))}${row('Consultorios de medicina familiar', s => s.all.reduce((t, u) => t + u.cMF, 0))}${row('Ida esperada', s => s.mean(u => u.minutes))}${row('Regreso esperado', s => s.mean(u => u.back))}
+    ${row('UMF más lejana', s => w(s.worst(s.umf)))}${row('Hospital más lejano', s => w(s.worst(s.gen)))}${row('Médicos familiares', s => s.all.reduce((t, u) => t + u.mf, 0))}${row('Urgenciólogos', s => s.all.reduce((t, u) => t + u.urgDocs, 0))}${oddsFor !== '0' && picks.size ? row(pickNames(), s => s.all.reduce((t, u) => t + picked(u), 0)) : ''}${row('Consultorios de medicina familiar', s => s.all.reduce((t, u) => t + u.cMF, 0))}${row('Ida esperada', s => s.mean(u => u.minutes))}${row('Regreso esperado', s => s.mean(u => u.back))}
     ${row('Probabilidad de 30 min o menos', s => s.chance(u => u.minutes <= 30))}${row('Probabilidad de salir 1 hora o menos antes de la entrada', s => s.chance(u => SHIFTS[shift].on - u.leave <= 60))}${row('Probabilidad de más de 45 min', s => s.chance(u => u.minutes > 45))}${row('Probabilidad de una clínica sin camas de urgencias', s => s.chance(u => !u.hosp && !u.bU))}${row('Pacientes por médico familiar', s => { const a = s.all.filter(u => u.pts); return Math.round(a.reduce((t, u) => t + u.pts, 0) / a.reduce((t, u) => t + u.mf, 0)).toLocaleString('en-US'); })}${row('Unidades a 30 min o menos', s => `${s.n30} de ${s.both.length}`)}</table>
     <p class="mt-2">${UNITS.some(u => u.minutes >= NO || u.back >= NO) ? '<b>Algunas unidades no tienen ruta de menos de 3 horas desde este punto, así que los promedios son aproximados.</b> ' : ''}HGZMF 29 y HGZMF 8 cuentan como UMF y como hospital, y una sola vez en "todas". La sección de algunas unidades de la 37 y la 38 es inferida (lo dice cada una). El HGP 3-A y el hospital psiquiátrico no entran en los promedios por ser especializados.</p><p class="mt-2">Horarios: el matutino es de una UMF real. El vespertino y el nocturno se estiman con la jornada del contrato, de 6.5 horas y de 11 h 40 min; el nombramiento de cada médico fija el horario exacto. ${'Los tiempos se estiman con los horarios oficiales de la ciudad. En nuestra revisión desde un punto, 6 de cada 10 quedaron a 5 minutos o menos de Google Maps y 9 de cada 10 a 10 minutos o menos, casi siempre de más. Se usa la misma duración para todos los turnos y no se incluyen microbuses privados ni camiones del Edomex, así que las unidades lejanas pueden quedar más cerca en la práctica.'} No consideran tráfico ni saturación. La hora de salida incluye 10 minutos de margen. La probabilidad es el rango de tres formas de estimar dónde se abren vacantes: la parte que tiene cada unidad de los médicos familiares (Secretaría de Salud, dic. 2025), de los consultorios ocupados y de los pacientes asignados (IMSS, nov. 2024). La UMF 15 Lindavista usa médicos de 2024 y consultorios de 2023. Las dos últimas no incluyen hospitales. Las vacantes reales no son públicas y el personal actual de la CDMX elige primero, así que las unidades más convenientes pueden ser menos probables de lo que se muestra.</p>`;
 }
@@ -821,6 +832,44 @@ $('specList').onchange = e => { const i = +e.target.dataset.doc, first = !custom
 $('only').onchange = $('how').onchange = () => refresh(true);
 $('specReset').onclick = () => { picks.clear(); picks.add(0); $('only').checked = false; drawSpec(); refresh(true); };
 drawSpec();
+// ---- Doctor type, history and 2026 estimate
+const MINE = {0:'Medicina familiar',1:'Medicina general',2:'Urgencias',3:'Alergología',4:'Anatomía patológica',5:'Anestesiología',6:'Angiología',7:'Cardiología',8:'Cirugía general',9:'Cirugía plástica',10:'Dermatología',11:'Endocrinología',12:'Epidemiología',13:'Gastroenterología',14:'Genética',15:'Geriatría',16:'Ginecoobstetricia',17:'Hematología',18:'Infectología',19:'Medicina interna',20:'Nefrología',21:'Neumología',22:'Neurología',23:'Odontología',24:'Odontología de especialidad',25:'Oftalmología',26:'Oncología',27:'Ortopedia',28:'Otorrinolaringología',29:'Otra especialidad',30:'Pediatría',31:'Proctología',32:'Psiquiatría',33:'Radiología',34:'Rehabilitación',35:'Reumatología',36:'Traumatología y ortopedia',37:'Urología'};
+let HIST = null;
+const mineId = u => u?.sys && !custom() ? 1 : [...picks][0] ?? 0, cluesOf = u => u.clues || HIST.cd[u.num];
+const estOf = u => HIST?.est[cluesOf(u)]?.[mineId(u)], upOf = u => estOf(u)?.[2] ?? -1;
+const syncMine = () => { $('mine').value = picks.size === 1 ? [...picks][0] : 'x'; };
+$('mine').innerHTML = Object.entries(MINE).filter(([i]) => UNITS.some(u => docs(u, i))).sort((a, b) => (b[0] < 2) - (a[0] < 2) || (a[0] < 2 ? a[0] - b[0] : a[1].localeCompare(b[1], 'es'))).map(([i, n]) => `<option value="${i}">${n}</option>`).join('') + '<option value="x" disabled>Varias (elige abajo)</option>';
+$('mine').onchange = () => { const i = +$('mine').value; picks.clear(); picks.add(i); $('only').checked = i > 0; map.closePopup(); drawSpec(); refresh(true); };
+$('specList').addEventListener('change', syncMine); $('specReset').addEventListener('click', syncMine);
+function chart(ys, v, c, est, name) { // bars by year; a missing year stays empty
+  const W = 236, H = 64, n = ys.at(-1) - ys[0] + 1 + (est ? 1 : 0), w = W / n, top = Math.max(1, ...v.map(x => x ?? 0), est ? est[1] : 0), y = x => 12 + (H - 12) * (1 - x / top), at = i => (ys[i] - ys[0]) * w;
+  const said = ys.map((q, i) => v[i] == null ? '' : `${q}: ${num0(v[i])}`).filter(Boolean).join(', '), ends = [v.findIndex(x => x != null), v.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H + 13}" class="w-full mt-1" role="img" aria-label="${name}. ${said}${est ? `. Estimación 2026: de ${est[0]} a ${est[1]}` : ''}">${v.map((x, i) => x == null ? '' : `<rect x="${at(i) + 1}" y="${y(x)}" width="${w - 2}" height="${Math.max(1, H - y(x))}" fill="${c}"><title>${ys[i]}: ${num0(x)}</title></rect>${ends.includes(i) ? `<text x="${at(i) + w / 2}" y="${y(x) - 2}" font-size="9" text-anchor="${i === ends[0] ? 'start' : est ? 'middle' : 'end'}" dx="${i === ends[0] ? -w / 2 : est ? 0 : w / 2}">${num0(x)}</text>` : ''}`).join('')}${est ? `<rect x="${at(v.length - 1) + w + 1}" y="${y(est[1])}" width="${w - 2}" height="${Math.max(3, y(est[0]) - y(est[1]))}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="3 2"><title>2026: de ${est[0]} a ${est[1]}</title></rect>` : ''}<line x2="${W}" y1="${H}" y2="${H}" stroke="#94a3b8"/><text y="${H + 10}" font-size="9">${ys[0]}</text><text x="${W}" y="${H + 10}" font-size="9" text-anchor="end">${est ? '2026 est.' : ys.at(-1)}</text></svg>`;
+}
+const num0 = x => Math.round(x).toLocaleString('en-US');
+function histBlock(u) {
+  if (!HIST) return '<div class="mt-1 text-xs">Cargando la historia…</div>';
+  const i = mineId(u), name = MINE[i], id = cluesOf(u), now = docs(u, i), box = (sum, body) => `<details class="mt-1" data-hist><summary class="cursor-pointer font-bold underline">${sum}</summary>${body}</details>`;
+  if (u.sys === 'rural') return '<div class="mt-1 text-xs">Sin historia comparable: sus códigos cambiaron en 2025.</div>';
+  if (u.sys) { const b = HIST.b24[id]; if (b === 0) return '<div class="mt-1 text-xs">Sin dato de 2024 para comparar.</div>'; const was = b && i in b ? b[i] : now; return `<div class="mt-1"><b>${name}:</b> ${was} en 2024 → ${now} en 2025 <span class="text-xs">(no hay años anteriores comparables)</span></div>`; }
+  const v = HIST.doc[id]?.[i], e = estOf(u), p = HIST.pat[id];
+  if (!v && !p) return '<div class="mt-1 text-xs">Sin historia pública para esta unidad.</div>';
+  let body = '';
+  if (v) body += `<div class="mt-1 text-xs font-bold">${name}: médicos por año</div>${chart(HIST.y, v, '#0f766e', e, name)}`; else body += `<div class="mt-1 text-xs">${name}: ninguno registrado desde 2012.</div>`;
+  if (e) body += `<div class="text-xs"><b>2026:</b> entre ${e[0]} y ${e[1]} médicos. Subir: ${e[2]}% · Bajar: ${e[3]}% (menos confiable).</div>`;
+  if (p) { const ys = p.map((_, k) => 2011 + k), jump = p.some((x, k) => k > 4 && x > 3000 && p[k - 1] && (x / p[k - 1] > 1.35 || x / p[k - 1] < .7));
+    body += `<div class="mt-1 text-xs font-bold">Pacientes adscritos por año</div>${chart(ys, p, '#64748b', null, 'Pacientes')}${jump ? '<div class="text-xs">Tiene saltos bruscos, quizá por cambios de registro o de adscripción.</div>' : ''}`; }
+  body += `<button type="button" class="underline text-xs" onclick="$('help').showModal();$('est26').scrollIntoView()">Cómo se calcula. No es la probabilidad de una vacante.</button>`;
+  return box(`Historia y 2026${e ? `: ${e[2]}% de subir` : ''}`, body);
+}
+map.getContainer().addEventListener('toggle', ev => { // an opened chart makes the popup taller: bring it back into view
+  const el = map._popup?.getElement(); if (!el) return; const box = el.querySelector('.leaflet-popup-content'), room = map.getSize().y - (innerWidth < 768 ? 66 : 8) - 44;
+  box.style.maxHeight = room + 'px'; box.style.overflowY = 'auto'; // taller than the screen: scroll inside
+  if (ev.target.open && box.scrollHeight > room) box.scrollTop += ev.target.getBoundingClientRect().top - box.getBoundingClientRect().top - 8; map._popup._updatePosition(); // update() would redraw the text and close the chart
+  const m = map.getContainer().getBoundingClientRect(), b = el.getBoundingClientRect(), gap = innerWidth < 768 ? 66 : 8, dy = b.top < m.top + gap ? b.top - m.top - gap : b.bottom > m.bottom - 8 ? b.bottom - m.bottom + 8 : 0;
+  if (dy) map.panBy([0, dy], { animate: false });
+}, true);
+{ const s = document.createElement('script'); s.src = 'historial.js?v=1.5'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); }; document.head.append(s); }
 $('sub').textContent = SUBS.clinics; fillWork();
 map.setView(HOME, 12);
 refresh(true);
