@@ -6,8 +6,10 @@ Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y
 
 - `index.html`: los 32 estados, 37 regiones y 1,455 unidades. Con un interruptor también muestra IMSS-Bienestar (9,316 unidades) e IMSS rural (3,740).
 - `bienestar.js` y `rural.js`: esas dos listas. Solo se descargan al activarlas.
-- `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a noviembre de 2026) y estimación para 2026.
+- `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a noviembre de 2026) con estimaciones de médicos para 2026 y de pacientes para 2027 y 2028.
+- `servicios.js`: servicios, equipo y enfermería por unidad. Lo usa la herramienta de permuta, que compara dos unidades (`index.html#permuta`).
 - `sistema.html`: cómo se creó el sistema de salud público, quién lo paga y cuántos médicos tiene cada institución.
+- `sntss.html`: cómo funciona el sindicato, cómo se eligen sus dirigentes y directorio de las 37 secciones.
 - `cdmx.html`: Ciudad de México, con tiempos en transporte público desde cualquier punto de partida, turnos, escuelas cercanas y escuelas de la UNAM.
 
 Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en la rama `main`.
@@ -18,6 +20,7 @@ Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en l
 - Ubicaciones: DENUE del INEGI, colaboradores de OpenStreetMap (ODbL) y catálogo CLUES de la Secretaría de Salud
 - Transporte de la Ciudad de México: horarios oficiales GTFS
 - Contornos de las regiones: Natural Earth
-- Secciones sindicales: directorio del SNTSS
+- Secciones sindicales: directorio y estatutos del SNTSS (septiembre de 2026)
+- Reglas de permuta: Contrato Colectivo de Trabajo IMSS–SNTSS 2025–2027
 
 Las vacantes no son públicas, así que los mapas no las muestran. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.
