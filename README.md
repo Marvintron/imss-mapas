@@ -1,18 +1,20 @@
-# IMSS maps
+# Mapas del IMSS
 
-Two free maps of IMSS clinics and hospitals in Mexico, by region and union section, with doctors by specialty.
+Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y sección sindical, con médicos por especialidad.
 
-- `index.html`: all 32 states, 37 regions, 1,454 sites.
-- `cdmx.html`: Mexico City, with transit times from any starting point, shifts, nearby schools and UNAM schools.
+**Ábrelos aquí: https://marvintron.github.io/imss-mapas/**
 
-Each page is one file with no build step. To host them, turn on GitHub Pages for the `main` branch.
+- `index.html`: los 32 estados, 37 regiones y 1,454 unidades.
+- `cdmx.html`: Ciudad de México, con tiempos en transporte público desde cualquier punto de partida, turnos, escuelas cercanas y escuelas de la UNAM.
 
-## Sources
-- Doctors, consultorios and beds: Secretaría de Salud, Recursos en Salud Sectorial, 31 December 2025
-- Patients: IMSS open data, November 2024
-- Locations: INEGI DENUE, OpenStreetMap contributors (ODbL), Secretaría de Salud health facility catalog
-- Mexico City transit: official GTFS timetable
-- Region shapes: Natural Earth
-- Union sections: SNTSS directory
+Cada página es un solo archivo y no necesita compilarse. Para publicarlas, activa GitHub Pages en la rama `main`.
 
-Vacancies are not public, so the maps do not show open positions. Some sections and locations are inferred, and the maps say where. Unofficial, not affiliated with IMSS or SNTSS.
+## Fuentes
+- Médicos, consultorios y camas: Secretaría de Salud, Recursos en Salud Sectorial, 31 de diciembre de 2025
+- Pacientes: datos abiertos del IMSS, noviembre de 2024
+- Ubicaciones: DENUE del INEGI, colaboradores de OpenStreetMap (ODbL) y catálogo CLUES de la Secretaría de Salud
+- Transporte de la Ciudad de México: horarios oficiales GTFS
+- Contornos de las regiones: Natural Earth
+- Secciones sindicales: directorio del SNTSS
+
+Las vacantes no son públicas, así que los mapas no las muestran. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.

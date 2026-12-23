@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IMSS Mexico: clinics, hospitals and doctors by region</title>
-<meta name="description" content="Every ordinary IMSS clinic and hospital in Mexico by region and union section, with doctors by specialty.">
+<title>IMSS México: clínicas, hospitales y médicos por región</title>
+<meta name="description" content="Clínicas y hospitales del IMSS en todo México, por región y sección sindical, con médicos por especialidad.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -15,76 +15,85 @@
   button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
   .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.4}
   .home{cursor:grab;position:absolute;transform:translate(-50%,-50%);font-size:26px;line-height:1;color:#ef4444;-webkit-text-stroke:1.5px #fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-  .lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;font:700 12px/1.15 system-ui,sans-serif;text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-  .lab.u{font-size:11px;color:#111827}
+  .mk{position:absolute;left:0;top:0}
+  .mk svg{position:absolute;overflow:visible;pointer-events:none;left:0;top:0}
+  .pill{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;
+    font:700 11px/1 system-ui,sans-serif;color:#fff;background:var(--c);border:2px solid #fff;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pill.h{border-radius:6px;border-color:#111827;outline:1.5px solid #fff}
+  .pill .x{background:#fff;color:var(--c);border-radius:3px;width:14px;height:14px;display:grid;place-items:center;font:900 13px/1 system-ui}
+  .pill.a{background:#fff;color:var(--c);border:2px dashed var(--c)}
+  .pill.a .x{background:var(--c);color:#fff}
+  .leaflet-marker-icon:hover{z-index:9999!important}
+  .leaflet-marker-icon:focus-visible .pill{outline:3px solid #f59e0b;outline-offset:1px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body class="flex h-full overflow-hidden text-slate-800">
-<aside id="side" class="fixed md:static inset-y-0 left-0 z-[1100] w-[88vw] max-w-[380px] shrink-0 bg-white shadow-xl flex flex-col overflow-y-auto transition-transform -translate-x-full md:translate-x-0" aria-label="Regions, sites and filters">
+<aside id="side" class="fixed md:static inset-y-0 left-0 z-[1100] w-[88vw] max-w-[380px] shrink-0 bg-white shadow-xl flex flex-col overflow-y-auto transition-transform -translate-x-full md:translate-x-0" aria-label="Regiones, unidades y filtros">
   <div class="p-3 border-b space-y-2">
     <div class="flex items-start justify-between gap-2">
-      <h1 class="font-bold text-base leading-tight">IMSS Mexico<br><span class="font-normal text-xs text-slate-600">Clinics, hospitals and doctors in all 32 states</span></h1>
-      <button id="close" class="md:hidden px-3 py-2 rounded border" aria-label="Close list">✕</button>
+      <h1 class="font-bold text-base leading-tight">IMSS México<br><span class="font-normal text-xs text-slate-600">Clínicas, hospitales y médicos en los 32 estados</span></h1>
+      <button id="close" class="md:hidden px-3 py-2 rounded border" aria-label="Cerrar lista">✕</button>
     </div>
     <div class="rounded border border-amber-300 bg-amber-50 p-2 space-y-2" lang="es">
       <p class="text-xs">Mi esposa es doctora y necesitaba revisar opciones de cambio. Otros regalan flores; yo le hice un mapa. 😅 Le ayudó tanto que me dijo: «Hay que compartirlo con otros doctores». ¡Y aquí está! Ojalá junte suficientes donaciones para comprarle algo bonito, porque ella inspiró todo esto. 💛</p>
       <div class="flex gap-1"><a href="https://link.mercadopago.com.mx/kimchiconlimon" target="_blank" rel="noopener" class="grow text-center rounded bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-2 py-2">☕ Dona para que siga creando cosas útiles</a><button type="button" id="helpBtn" class="shrink-0 border border-slate-400 rounded bg-white px-3 py-2 text-xs font-bold">Ayuda</button></div>
     </div>
-    <label class="block text-xs font-bold">Region
+    <label class="block text-xs font-bold">Región
       <select id="reg" class="block w-full mt-1 border border-slate-400 rounded px-2 py-2 text-sm font-normal bg-white"></select></label>
-    <a id="cdmx" href="cdmx.html" class="block rounded border border-teal-700 text-teal-800 px-3 py-2 text-sm font-bold">Mexico City: trip times, odds and schools →</a>
-    <input id="q" type="search" placeholder="Search clinic, town or address…" aria-label="Search sites" class="w-full border border-slate-400 rounded px-2 py-2 text-sm">
+    <a id="cdmx" href="cdmx.html" class="block rounded border border-teal-700 text-teal-800 px-3 py-2 text-sm font-bold">Ciudad de México: tiempos, probabilidad y escuelas →</a>
+    <input id="q" type="search" placeholder="Buscar clínica, municipio o dirección…" aria-label="Buscar unidades" class="w-full border border-slate-400 rounded px-2 py-2 text-sm">
     <details id="spec" class="rounded border border-slate-300 text-sm">
-      <summary class="px-2 py-2 cursor-pointer">Doctors shown: <b id="specSum">Médicos familiares</b></summary>
+      <summary class="px-2 py-2 cursor-pointer">Médicos mostrados: <b id="specSum">Médicos familiares</b></summary>
       <div class="p-2 border-t space-y-2">
         <div id="specList" class="grid grid-cols-2 gap-x-2 max-h-52 overflow-y-auto text-xs"></div>
-        <label class="flex items-center gap-2 py-1 text-xs"><input type="checkbox" id="only" class="w-4 h-4">Only sites with <select id="how" class="border border-slate-400 rounded px-1 py-1"><option value="some">any of these</option><option value="every">all of these</option></select></label>
-        <button type="button" id="specReset" class="border rounded px-2 py-2 text-xs font-bold">Back to médicos familiares</button>
+        <label class="flex items-center gap-2 py-1 text-xs"><input type="checkbox" id="only" class="w-4 h-4">Solo unidades con <select id="how" class="border border-slate-400 rounded px-1 py-1"><option value="some">alguna de estas</option><option value="every">todas estas</option></select></label>
+        <button type="button" id="specReset" class="border rounded px-2 py-2 text-xs font-bold">Volver a médicos familiares</button>
       </div>
     </details>
     <div class="grid grid-cols-2 gap-x-3 text-sm">
-      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k1" checked class="w-4 h-4">Clinics (1st level)</label>
-      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k2" checked class="w-4 h-4">Hospitals (2nd)</label>
-      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k3" checked class="w-4 h-4">High specialty (3rd)</label>
-      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="cMF" class="w-4 h-4">Has MF consultorios</label>
+      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k1" checked class="w-4 h-4">Clínicas (1.er nivel)</label>
+      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k2" checked class="w-4 h-4">Hospitales (2.º)</label>
+      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="k3" checked class="w-4 h-4">Alta especialidad (3.º)</label>
+      <label class="flex items-center gap-2 py-1"><input type="checkbox" id="cMF" class="w-4 h-4">Con consultorios de MF</label>
     </div>
-    <details class="rounded border border-red-300 bg-red-50 text-sm" id="startBox"><summary class="px-2 py-2 cursor-pointer font-bold text-red-700">★ Starting point: <span id="startName">none</span></summary>
+    <details class="rounded border border-red-300 bg-red-50 text-sm" id="startBox"><summary class="px-2 py-2 cursor-pointer font-bold text-red-700">★ Punto de partida: <span id="startName">ninguno</span></summary>
       <form id="from" class="p-2 space-y-1" autocomplete="off">
-        <div class="flex gap-1"><input id="addr" type="search" aria-label="Starting address" placeholder="Address or town, state" class="grow min-w-0 border border-slate-400 rounded px-2 py-2 bg-white"><button class="border rounded px-2 py-2 text-xs font-bold bg-white">Search</button></div>
-        <div class="flex gap-1 text-xs"><button type="button" id="pick" class="tog border rounded px-2 py-2 bg-white" aria-pressed="false">Pick on map</button><button type="button" id="gps" class="border rounded px-2 py-2 bg-white">My location</button><button type="button" id="clear" class="border rounded px-2 py-2 bg-white">Clear</button></div>
+        <div class="flex gap-1"><input id="addr" type="search" aria-label="Dirección de partida" placeholder="Dirección o municipio, estado" class="grow min-w-0 border border-slate-400 rounded px-2 py-2 bg-white"><button class="border rounded px-2 py-2 text-xs font-bold bg-white">Buscar</button></div>
+        <div class="flex gap-1 text-xs"><button type="button" id="pick" class="tog border rounded px-2 py-2 bg-white" aria-pressed="false">Elegir en el mapa</button><button type="button" id="gps" class="border rounded px-2 py-2 bg-white">Mi ubicación</button><button type="button" id="clear" class="border rounded px-2 py-2 bg-white">Quitar</button></div>
         <ul id="hits" class="bg-white divide-y rounded"></ul>
-        <p id="msg" role="status" class="text-xs">Adds straight-line distances. Search sends what you type to OpenStreetMap.</p>
+        <p id="msg" role="status" class="text-xs">Agrega distancias en línea recta. Al buscar, el texto se envía a OpenStreetMap.</p>
       </form></details>
     <div class="flex items-center justify-between gap-2">
       <b id="count" class="text-xs"></b>
-      <div class="flex gap-1 text-xs shrink-0" role="group" aria-label="Sort"><button class="tog border rounded px-2 py-2" data-sort="docs" aria-pressed="true">Doctors</button><button class="tog border rounded px-2 py-2" data-sort="load" aria-pressed="false">Load</button><button class="tog border rounded px-2 py-2" data-sort="km" aria-pressed="false">km</button><button class="tog border rounded px-2 py-2" data-sort="name" aria-pressed="false">A–Z</button></div>
+      <div class="flex gap-1 text-xs shrink-0" role="group" aria-label="Ordenar"><button class="tog border rounded px-2 py-2" data-sort="docs" aria-pressed="true">Médicos</button><button class="tog border rounded px-2 py-2" data-sort="load" aria-pressed="false">Carga</button><button class="tog border rounded px-2 py-2" data-sort="km" aria-pressed="false">km</button><button class="tog border rounded px-2 py-2" data-sort="name" aria-pressed="false">A–Z</button></div>
     </div>
   </div>
   <ul id="list" class="divide-y"></ul>
-  <details class="p-3 border-t text-xs"><summary class="font-bold cursor-pointer">About the data</summary>
+  <details class="p-3 border-t text-xs"><summary class="font-bold cursor-pointer">Sobre los datos</summary>
     <div class="space-y-2 mt-2">
-      <p><b>Doctors, consultorios and beds:</b> Secretaría de Salud, Recursos en Salud Sectorial, 31 December 2025. A doctor counts once, under the type the unit reported. Vacancies are not public, so this does not show open positions.</p>
-      <p><b>Patients:</b> IMSS, people assigned to a consultorio, November 2024. "Load" is patients per médico familiar.</p>
-      <p><b>Regions:</b> each is an IMSS OOAD with its SNTSS union section. The numbers are IMSS region codes. Lines inside Mexico City, Estado de México and Veracruz are approximate: they follow the nearest clinic. Mexico City sections and some Estado de México hospitals are partly inferred, so confirm with HR.</p>
-      <p><b>Locations:</b> INEGI's DENUE, OpenStreetMap and the official health catalog. Official points can be several km off. Hollow dots are sites no second source confirmed, so check them on Google Maps.</p>
-      <p><b>Not included:</b> IMSS-Bienestar and its rural units, which hire separately.</p>
-      <p>Unofficial tool, not affiliated with IMSS or SNTSS. Region shapes: Natural Earth. Address search and some locations © OpenStreetMap contributors.</p>
+      <p><b>Médicos, consultorios y camas:</b> Secretaría de Salud, Recursos en Salud Sectorial, 31 de diciembre de 2025. Cada médico cuenta una vez, con el tipo que reportó la unidad. Las vacantes no son públicas, así que el mapa no las muestra.</p>
+      <p><b>Pacientes:</b> IMSS, personas asignadas a un consultorio, noviembre de 2024. "Carga" son los pacientes por médico familiar.</p>
+      <p><b>Regiones:</b> cada una es una OOAD del IMSS con su sección del SNTSS. Sus números son las claves del IMSS. Los límites dentro de la Ciudad de México, el Estado de México y Veracruz son aproximados: siguen a la clínica más cercana. Las secciones de la Ciudad de México y de algunos hospitales del Estado de México son en parte inferidas; confirma con Personal.</p>
+      <p><b>Ubicaciones:</b> DENUE del INEGI, OpenStreetMap y el catálogo oficial de salud, que puede fallar por varios km. Las unidades en blanco no se confirmaron con otra fuente; revísalas en Google Maps.</p>
+      <p><b>No incluye:</b> IMSS-Bienestar ni sus unidades rurales, que contratan aparte.</p>
+      <p>Herramienta no oficial, sin relación con el IMSS ni el SNTSS. Contornos: Natural Earth. Búsqueda de direcciones y algunas ubicaciones © colaboradores de OpenStreetMap.</p>
     </div></details>
 </aside>
 <main class="relative grow">
-  <div id="map" aria-label="Map of IMSS sites"></div>
-  <div id="hint" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-red-600 text-white rounded-full shadow px-4 py-2 text-sm font-bold whitespace-nowrap">Tap your starting point</div>
-  <button id="open" class="md:hidden absolute top-3 left-3 z-[1000] bg-white rounded shadow px-4 py-3 font-bold">≡ List</button>
-  <div class="absolute bottom-7 left-3 z-[900] bg-white/90 rounded shadow px-2 py-1 text-[11px] leading-tight pointer-events-none">Bigger dot = more of the doctors shown<br>Dark ring = hospital · Hollow = approximate place</div>
+  <div id="map" aria-label="Mapa de unidades del IMSS"></div>
+  <div id="hint" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-[1000] bg-red-600 text-white rounded-full shadow px-4 py-2 text-sm font-bold whitespace-nowrap">Toca tu punto de partida</div>
+  <button id="open" class="md:hidden absolute top-3 left-3 z-[1000] bg-white rounded shadow px-4 py-3 font-bold">☰ Lista</button>
+  <div class="absolute bottom-7 left-3 max-w-[calc(100%-5.5rem)] z-[900] bg-white/90 rounded shadow px-2 py-1 text-[11px] leading-tight pointer-events-none"><b>Círculo</b> = clínica · <b>Cuadro con +</b> = hospital<br><b>Blanco</b> = ubicación aproximada · <b>Punto</b> = acércate para ver su número</div>
 </main>
 <dialog id="help" lang="es" aria-labelledby="helpT" class="rounded-lg shadow-xl p-0 w-[92vw] max-w-xl text-slate-800 text-sm">
   <div class="sticky top-0 bg-white border-b px-4 py-3 flex items-center justify-between"><h2 id="helpT" class="font-bold text-base">Ayuda</h2><button type="button" id="helpX" class="border rounded px-3 py-2" aria-label="Cerrar">✕</button></div>
   <div class="px-4 py-3 space-y-4">
     <section><h3 class="font-bold">Cómo usar el mapa</h3><ul class="list-disc pl-5 mt-1 space-y-1">
       <li>Elige una región o sección, o busca una clínica por nombre o municipio.</li>
-      <li>Toca un punto para ver sus médicos, consultorios y pacientes.</li>
-      <li>En "Doctors shown" puedes elegir otra especialidad y ver qué unidades la tienen.</li>
+      <li>Toca un número para ver sus médicos, consultorios y pacientes. Círculo = clínica; cuadro con + = hospital. El número es el de la unidad: 20 es la UMF 20.</li>
+      <li>En el mapa de México, los círculos grandes son regiones. Toca una región o acércate para ver sus unidades.</li>
+      <li>En "Médicos mostrados" puedes elegir otra especialidad y ver qué unidades la tienen.</li>
       <li>Marca tu punto de partida para ver distancias. El mapa de la Ciudad de México también calcula tiempos en transporte público.</li></ul></section>
     <section><h3 class="font-bold">¿Tienes un dato o una corrección?</h3><p class="mt-1">Avísame si algo cambió, si ves un error o si conoces información que ayude a mejorar el sitio.<!--CORREO--> Puedes <a class="underline" target="_blank" rel="noopener" href="https://github.com/Marvintron/imss-mapas/issues/new">escribir un mensaje público en GitHub</a> (requiere una cuenta gratuita). Incluye el nombre de la unidad y, si puedes, la fuente. No envíes datos de pacientes.</p></section>
     <section><h3 class="font-bold">De dónde sale la información</h3><ul class="list-disc pl-5 mt-1 space-y-1">
@@ -1574,24 +1583,26 @@ for (const r of REGIONS) {
   r.units = UNITS.filter(u => u.reg === r.id); r.mf = r.units.reduce((t, u) => t + (u.d[0]?.[0] || 0), 0);
   const a = r.units.filter(u => u.p); r.load = a.reduce((t, u) => t + u.p[1], 0) / a.reduce((t, u) => t + (u.d[0]?.[0] || 0), 0);
 }
+for (const u of UNITS) { u.no = u.name.match(/\d+(-[A-Z]\b)?/)?.[0] || ''; u.pre = u.name.split(' ')[0]; if (u.pre.length > 8) u.pre = 'Hosp.'; u.code = u.no ? `${u.pre} ${u.no}` : u.pre; } // UMF 20 Vallejo: no 20, code UMF 20
 for (const u of UNITS) u.key = plain([u.name, u.mun, u.addr, u.type, u.clues, R[u.reg].n, 'SNTSS ' + R[u.reg].sn].join(' '));
 
 const map = L.map('map', { zoomControl: false, preferCanvas: true, minZoom: 4 });
-L.control.zoom({ position: 'bottomright' }).addTo(map);
+L.control.zoom({ position: 'bottomright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
 const esri = (p, z, attribution) => L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/${p}/MapServer/tile/{z}/{y}/{x}`, { maxNativeZoom: z, maxZoom: 19, attribution });
-L.control.layers({ 'Light gray': L.layerGroup([esri('Canvas/World_Light_Gray_Base', 16, 'Tiles &copy; Esri'), esri('Canvas/World_Light_Gray_Reference', 16, '')]).addTo(map),
-  'OSM streets': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }), 'Esri streets': esri('World_Street_Map', 18, 'Tiles &copy; Esri') }, null, { position: 'topright', collapsed: innerWidth < 768 }).addTo(map);
+L.control.layers({ 'Gris claro': L.layerGroup([esri('Canvas/World_Light_Gray_Base', 16, 'Tiles &copy; Esri'), esri('Canvas/World_Light_Gray_Reference', 16, '')]).addTo(map),
+  'Calles OSM': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }), 'Calles Esri': esri('World_Street_Map', 18, 'Tiles &copy; Esri') }, null, { position: 'topright', collapsed: innerWidth < 768 }).addTo(map);
 const MEXICO = [[14.5, -117.2], [32.7, -86.7]];
 map.createPane('areas').style.zIndex = 350;
-let shown = [], region = 0, sort = 'docs', picking = false, START = null, ruler = null;
+let shown = [], on = new Set(), region = 0, sort = 'docs', picking = false, START = null, ruler = null;
 const areas = new Map(REGIONS.map(r => [r.id, L.geoJSON(r.g, { pane: 'areas', renderer: L.svg({ pane: 'areas' }), style: { color: r.c, weight: 1.5, fillColor: r.c, fillOpacity: .13 } })
   .on('click', e => { if (picking) return; L.DomEvent.stopPropagation(e); if (region !== r.id) setRegion(r.id); }).addTo(map)]));
-const labels = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map), tagIcon = (html, cls) => L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="lab ${cls}">${html}</div>` });
-const dotR = u => (map.getZoom() < 7 && !region ? .55 : 1) * (4 + Math.min(10, Math.sqrt(picked(u)) * 1.05));
-const markers = new Map(UNITS.map(u => [u, L.circleMarker([u.lat, u.lng], { radius: 5 }).bindPopup(() => popup(u), { maxWidth: 300, minWidth: 250 }).on('click', e => { if (picking) { map.closePopup(); setStart('Point on the map', e.latlng.lat, e.latlng.lng); } })]));
-const styleDot = u => markers.get(u).setStyle({ radius: dotR(u), color: u.approx ? R[u.reg].c : u.lvl > 1 ? '#111827' : '#fff', weight: u.approx || u.lvl > 1 ? 2 : 1, fillColor: u.approx ? '#fff' : R[u.reg].c, fillOpacity: u.approx ? .75 : .9 });
+const pins = L.layerGroup().addTo(map), leads = L.layerGroup().addTo(map), dots = L.layerGroup().addTo(map);
+map.createPane('leads').style.zIndex = 590; // under every pin, so a line never hides a number
+const closeUp = () => region || map.getZoom() >= 8 || shown.length <= 60; // show units; otherwise one circle per region
+const markers = new Map(UNITS.map(u => [u, L.circleMarker([u.lat, u.lng], { radius: 5 }).bindPopup(() => popup(u), { maxWidth: 300, minWidth: 250, offset: [0, -6], autoPan: false }).on('click', e => { if (picking) { map.closePopup(); setStart('Punto en el mapa', e.latlng.lat, e.latlng.lng); } })]));
+const styleDot = u => markers.get(u).setStyle({ radius: closeUp() ? 4 : 2.5, color: u.approx ? R[u.reg].c : '#fff', weight: u.approx || closeUp() ? 1.5 : .5, fillColor: u.approx ? '#fff' : R[u.reg].c, fillOpacity: u.approx ? .8 : .9 });
 
-const LEVEL = { 1: 'Clinic, 1st level', 2: 'Hospital, 2nd level', 3: 'High specialty, 3rd level' };
+const LEVEL = { 1: 'Clínica, 1.er nivel', 2: 'Hospital, 2.º nivel', 3: 'Alta especialidad, 3.er nivel' };
 const place = u => encodeURIComponent(u.approx ? `IMSS ${u.name}, ${u.mun}` : `${u.lat},${u.lng}`);
 const kmText = u => START ? `${u.km < 10 ? u.km.toFixed(1) : num(u.km)} km` : '';
 function popup(u) {
@@ -1599,20 +1610,44 @@ function popup(u) {
   return `<div class="font-bold text-sm">${u.name}</div>
   <div class="my-1 flex flex-wrap gap-1 text-[11px] font-bold text-white"><span class="px-2 py-0.5 rounded" style="background:${r.c}">${r.id} ${r.n}</span><span class="px-2 py-0.5 rounded bg-slate-700">${LEVEL[u.lvl]}</span></div>
   <div><b>SNTSS:</b> Sección ${r.sn}</div>
-  <div class="mt-1"><b>Médicos familiares:</b> ${mf}${mf ? ` (${(100 * mf / r.mf).toFixed(1)}% of the region)` : ''}</div>
+  <div class="mt-1"><b>Médicos familiares:</b> ${mf}${mf ? ` (${(100 * mf / r.mf).toFixed(1)}% de la región)` : ''}</div>
   <div><b>Consultorios de medicina familiar:</b> ${u.cMF}</div>
-  ${custom() && picks.size ? `<div><b>Selected:</b> ${pickLine(u)}</div>` : ''}
-  <div><b>Also:</b> ${docs(u, 1)} médicos generales, ${docs(u, 2)} urgenciólogos · ${u.beds} hospital beds, ${u.bU} urgencias beds</div>
-  ${u.p ? `<div><b>Patients:</b> ${num(u.p[1])}${u.load ? `, ${num(u.load)} per médico familiar` : ''}</div>` : ''}${u.yr < 25 ? '<div><i>Doctors are from 2024. This clinic is missing from the 2025 file.</i></div>' : ''}
+  ${custom() && picks.size ? `<div><b>Selección:</b> ${pickLine(u)}</div>` : ''}
+  <div><b>Además:</b> ${docs(u, 1)} médicos generales, ${docs(u, 2)} urgenciólogos · ${u.beds} camas de hospital, ${u.bU} camas de urgencias</div>
+  ${u.p ? `<div><b>Pacientes:</b> ${num(u.p[1])}${u.load ? `, ${num(u.load)} por médico familiar` : ''}</div>` : ''}${u.yr < 25 ? '<div><i>Médicos de 2024. Esta clínica no aparece en el archivo de 2025.</i></div>' : ''}
   ${allDocs(u)}
-  <div class="mt-1">${u.addr}, ${u.mun}</div>${START ? `<div>${kmText(u)} from your start, straight line</div>` : ''}
-  ${u.approx ? '<div class="mt-1 p-2 rounded bg-amber-50 border border-amber-300"><b>Location not confirmed.</b> Check it on Google Maps before you travel.</div>' : ''}
-  <a class="inline-block mt-2 font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${place(u)}">Google Maps</a>${START ? ` · <a class="font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${START.lat},${START.lng}&destination=${place(u)}">Route there</a>` : ''}${u.cd ? ' · <a class="font-bold underline" href="cdmx.html">Trip times</a>' : ''}`;
+  <div class="mt-1">${u.addr}, ${u.mun}</div>${START ? `<div>a ${kmText(u)} de tu punto de partida, en línea recta</div>` : ''}
+  ${u.approx ? '<div class="mt-1 p-2 rounded bg-amber-50 border border-amber-300"><b>Ubicación sin confirmar.</b> Revísala en Google Maps antes de ir.</div>' : ''}
+  <a class="inline-block mt-2 font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${place(u)}">Google Maps</a>${START ? ` · <a class="font-bold underline" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${START.lat},${START.lng}&destination=${place(u)}">Ruta de ida</a>` : ''}${u.cd ? ' · <a class="font-bold underline" href="cdmx.html">Tiempos de viaje</a>' : ''}`;
 }
-function drawLabels() {
-  labels.clearLayers(); const z = map.getZoom(), taken = [], fit = (p, w, h) => { const b = [p.x - w / 2, p.y - h / 2, p.x + w / 2, p.y + h / 2]; if (taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false; taken.push(b); return true; };
-  if (z >= 11) { const b = map.getBounds(); for (const u of shown.filter(u => b.contains([u.lat, u.lng])).sort((a, b) => picked(b) - picked(a))) { const q = map.latLngToContainerPoint([u.lat, u.lng]); q.y += dotR(u) + 9; const t = u.name.length > 24 ? u.name.slice(0, 23) + '…' : u.name; if (fit(q, t.length * 6.3 + 6, 14)) L.marker(map.containerPointToLatLng(q), { interactive: false, keyboard: false, icon: tagIcon(t, 'u') }).addTo(labels); } }
-  else for (const r of REGIONS) { if (region && region !== r.id) continue; const p = map.latLngToContainerPoint(r.at); if (fit(p, z < 6 ? 28 : r.n.length * 6.6 + 24, 18)) L.marker(r.at, { interactive: false, keyboard: false, icon: tagIcon(`<span style="color:${r.c}">${r.id}${z < 6 ? '' : ' ' + r.n}</span>`, '') }).addTo(labels); }
+// Numbered pins. Each takes the nearest free spot, with a line back to its true place. One with no room stays a dot until the map is closer.
+function drawPins() {
+  pins.clearLayers(); leads.clearLayers();
+  const z = map.getZoom(), size = map.getSize(), taken = [], box = (x, y, w, h) => [x - w / 2 - 1, y - h / 2 - 1, x + w / 2 + 1, y + h / 2 + 1];
+  const clear = b => taken.every(t => b[2] <= t[0] || b[0] >= t[2] || b[3] <= t[1] || b[1] >= t[3]);
+  if (START) { const p = map.latLngToContainerPoint([START.lat, START.lng]); taken.push(box(p.x, p.y, 28, 28)); }
+  const put = (at, text, c, cls, title, reach, click) => {
+    const p = map.latLngToContainerPoint(at), small = cls.includes('r') && z < 5, w = Math.max(small ? 20 : 24, text.length * 7 + (cls.includes('h') ? 28 : small ? 6 : 10)), h = small ? 20 : cls.includes('r') ? 24 : 22;
+    let best = null; const tryAt = (x, y) => { const b = box(p.x + x, p.y + y, w, h); if (b[0] >= 0 && b[1] >= 0 && b[2] <= size.x && b[3] <= size.y && clear(b)) { taken.push(b); best = [x, y]; } };
+    tryAt(0, 0);
+    for (let d = 14; !best && d <= reach; d += 8) for (let a = 0; !best && a < 16; a++) tryAt(Math.round(d * 1.4 * Math.cos(a * Math.PI / 8)), Math.round(d * Math.sin(a * Math.PI / 8)));
+    if (!best) return;
+    const [x, y] = best;
+    if (x || y) L.marker(at, { pane: 'leads', interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="mk"><svg width="1" height="1"><line x2="${x}" y2="${y}" stroke="${c}" stroke-width="2"/><circle r="4" fill="${c}" stroke="#fff" stroke-width="1.5"/></svg></div>` }) }).addTo(leads);
+    L.marker(at, { title, alt: title, riseOnHover: true, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="mk" style="--c:${c}"><div class="pill ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${cls.includes('h') ? '<span class="x">+</span>' : ''}${esc(text)}</div></div>` }) })
+      .on('click', e => picking ? setStart('Punto en el mapa', e.latlng.lat, e.latlng.lng) : click()).addTo(pins);
+  };
+  if (!closeUp()) { // one pin per region; the four in Mexico City share one, since they are too close together to tell apart
+    const live = REGIONS.filter(r => r.units.some(u => on.has(u))), city = live.filter(r => r.id >= 35);
+    if (city.length) put([19.36, -99.14], 'CDMX', '#1f2937', 'r', 'Ciudad de México: regiones 35, 36, 37 y 38', 46, () => map.fitBounds(L.latLngBounds(city.flatMap(r => r.units.map(u => [u.lat, u.lng]))), { padding: [20, 20], animate: false }));
+    for (const r of live) if (r.id < 35) put(r.at, String(r.id), r.c, 'r', `${r.id} ${r.n}`, 46, () => setRegion(r.id));
+    return;
+  }
+  const b = map.getBounds(), seen = shown.filter(u => b.contains([u.lat, u.lng])).sort((a, b) => (b.lvl > 1) - (a.lvl > 1) || picked(b) - picked(a)).slice(0, 350);
+  for (const u of seen) {
+    const text = z >= 13 ? (u.name.length > 24 ? u.name.slice(0, 23) + '…' : u.name) : z >= 11 || !u.no ? u.code : u.no;
+    put([u.lat, u.lng], text, R[u.reg].c, (u.lvl > 1 ? 'h ' : '') + (u.approx ? 'a' : ''), u.name, z >= 11 ? 62 : 22, () => markers.get(u).openPopup());
+  }
 }
 function refresh(fit) {
   const q = plain($('q').value.trim()).split(/\s+/).filter(Boolean);
@@ -1621,18 +1656,18 @@ function refresh(fit) {
   if (sort === 'km' && !START) sort = 'docs';
   shown.sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'es', { numeric: true }) : sort === 'km' ? a.km - b.km : sort === 'load' ? (a.load ?? 1e9) - (b.load ?? 1e9) : picked(b) - picked(a));
   document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', x.dataset.sort === sort));
-  const on = new Set(shown); dots.clearLayers(); for (const u of [...shown].sort((a, b) => picked(b) - picked(a))) { styleDot(u); markers.get(u).addTo(dots); }
+  on = new Set(shown); dots.clearLayers(); for (const u of [...shown].sort((a, b) => picked(b) - picked(a))) { styleDot(u); markers.get(u).addTo(dots); }
   for (const [id, a] of areas) a.setStyle({ fillOpacity: !region ? .13 : id === region ? .1 : .02, weight: id === region ? 3 : 1.5, opacity: !region || id === region ? 1 : .35 });
   const per = {}; for (const u of base) { const p = per[u.reg] ??= [0, 0]; p[0]++; p[1] += picked(u); }
   if (!region && !q.length) { // country view: one row per region
     const l = REGIONS.map(r => ({ r, n: per[r.id]?.[0] || 0, d: per[r.id]?.[1] || 0 })).filter(x => x.n).sort((a, b) => sort === 'name' || sort === 'km' ? a.r.n.localeCompare(b.r.n, 'es') : sort === 'load' ? a.r.load - b.r.load : b.d - a.d);
-    $('count').textContent = `${num(shown.length)} sites in ${l.length} regions`;
-    $('list').innerHTML = l.map(({ r, n, d }) => `<li><button data-r="${r.id}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-white text-xs font-bold" style="background:${r.c}">${r.id}</span><span class="grow min-w-0"><b class="block text-sm">${r.n}</b><span class="block text-xs text-slate-600">SNTSS ${r.sn} · ${n} sites<br>${num(r.load)} patients per médico familiar</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${num(d)}</b><br>${custom() ? 'doctors' : 'médicos<br>familiares'}</span></button></li>`).join('');
+    $('count').textContent = `${num(shown.length)} unidades en ${l.length} regiones`;
+    $('list').innerHTML = l.map(({ r, n, d }) => `<li><button data-r="${r.id}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-9 h-9 rounded-full grid place-items-center text-white text-xs font-bold" style="background:${r.c}">${r.id}</span><span class="grow min-w-0"><b class="block text-sm">${r.n}</b><span class="block text-xs text-slate-600">SNTSS ${r.sn} · ${n} unidades<br>${num(r.load)} pacientes por médico familiar</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${num(d)}</b><br>${custom() ? 'médicos' : 'médicos<br>familiares'}</span></button></li>`).join('');
   } else {
-    $('count').textContent = `${num(shown.length)} site${shown.length === 1 ? '' : 's'}${region ? ' in ' + R[region].n : ''}`;
-    $('list').innerHTML = shown.slice(0, 150).map(u => `<li><button data-u="${UNITS.indexOf(u)}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 mt-1 w-3 h-3 rounded-full" style="background:${R[u.reg].c}"></span><span class="grow min-w-0"><b class="block text-sm truncate">${u.name}</b><span class="block text-xs text-slate-600">${u.mun}${region ? '' : ' · ' + R[u.reg].n} · ${LEVEL[u.lvl]}${START ? ' · ' + kmText(u) : ''}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : u.load ? `<br>${num(u.load)} patients per médico familiar` : ''}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${picked(u)}</b><br>${custom() ? 'doctors' : 'MF'}<br>${u.cMF} consult.</span></button></li>`).join('') + (shown.length > 150 ? `<li class="p-3 text-xs">${num(shown.length - 150)} more. Choose a region or search to narrow the list.</li>` : '') || '<li class="p-4 text-sm">Nothing matches. Clear the search or turn a filter back on.</li>';
+    $('count').textContent = `${num(shown.length)} unidad${shown.length === 1 ? '' : 'es'}${region ? ' en ' + R[region].n : ''}`;
+    $('list').innerHTML = shown.slice(0, 150).map(u => `<li><button data-u="${UNITS.indexOf(u)}" class="w-full text-left px-3 py-3 flex gap-3 hover:bg-slate-100"><span class="shrink-0 w-10 h-8 grid place-items-center text-xs font-bold ${u.lvl > 1 ? 'rounded-md' : 'rounded-full'}" style="${u.approx ? `color:${R[u.reg].c};border:2px dashed ${R[u.reg].c}` : `color:#fff;background:${R[u.reg].c}`}">${u.lvl > 1 ? '+' : ''}${u.no || (u.lvl > 1 ? '' : '•')}</span><span class="grow min-w-0"><b class="block text-sm truncate">${u.name}</b><span class="block text-xs text-slate-600">${u.mun}${region ? '' : ' · ' + R[u.reg].n} · ${LEVEL[u.lvl]}${START ? ' · ' + kmText(u) : ''}${custom() && picks.size ? `<br><b>${pickLine(u)}</b>` : u.load ? `<br>${num(u.load)} pacientes por médico familiar` : ''}</span></span><span class="text-right text-xs shrink-0"><b class="text-sm">${picked(u)}</b><br>${custom() ? 'médicos' : 'MF'}<br>${u.cMF} consult.</span></button></li>`).join('') + (shown.length > 150 ? `<li class="p-3 text-xs">${num(shown.length - 150)} más. Elige una región o busca para acortar la lista.</li>` : '') || '<li class="p-4 text-sm">Sin resultados. Borra la búsqueda o activa otro filtro.</li>';
   }
-  if (fit) fitAll(); drawLabels();
+  if (fit) fitAll(); for (const u of shown) styleDot(u); drawPins();
 }
 function fitAll() {
   const pad = { padding: innerWidth < 768 ? [14, 14] : [30, 30], animate: false }, q = $('q').value.trim();
@@ -1652,29 +1687,29 @@ function setPicking(v) { picking = v; $('pick').setAttribute('aria-pressed', v);
 function setStart(name, lat, lng) {
   setPicking(false); START = { name, lat, lng }; $('startName').textContent = name; $('hits').innerHTML = '';
   for (const u of UNITS) u.km = map.distance([lat, lng], [u.lat, u.lng]) / 1000;
-  star?.remove(); star = L.marker([lat, lng], { draggable: true, title: 'Drag to move the starting point', zIndexOffset: 500, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="home">★</div>' }) }).on('dragend', () => { const p = star.getLatLng(); setStart('Point on the map', p.lat, p.lng); }).addTo(map);
-  const near = UNITS.reduce((a, b) => b.km < a.km ? b : a); say(`Nearest site: ${near.name}, ${kmText(near)}.`); sort = 'km';
+  star?.remove(); star = L.marker([lat, lng], { draggable: true, title: 'Arrastra para mover el punto de partida', zIndexOffset: 500, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="home">★</div>' }) }).on('dragend', () => { const p = star.getLatLng(); setStart('Punto en el mapa', p.lat, p.lng); }).addTo(map);
+  const near = UNITS.reduce((a, b) => b.km < a.km ? b : a); say(`Unidad más cercana: ${near.name}, a ${kmText(near)}.`); sort = 'km';
   if (region !== near.reg) setRegion(near.reg); else refresh(false);
 }
 $('from').onsubmit = async e => {
-  e.preventDefault(); const q = $('addr').value.trim(), k = plain(q); if (!q) return; say('Searching…');
+  e.preventDefault(); const q = $('addr').value.trim(), k = plain(q); if (!q) return; say('Buscando…');
   try { // OpenStreetMap allows one lookup per second for the whole site and no search-as-you-type
     if (!found.has(k)) {
       const wait = lastAsk + 1100 - Date.now(); lastAsk = Math.max(Date.now(), lastAsk + 1100); if (wait > 0) await new Promise(r => setTimeout(r, wait));
       const r = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({ q, format: 'jsonv2', limit: 5, countrycodes: 'mx', 'accept-language': 'es' })); if (!r.ok) throw 0; found.set(k, await r.json());
     }
-    hits = found.get(k); say(hits.length ? 'Choose one. Addresses © OpenStreetMap contributors.' : 'Not found. Add the town and state, or pick on the map.');
+    hits = found.get(k); say(hits.length ? 'Elige una. Direcciones © colaboradores de OpenStreetMap.' : 'No se encontró. Agrega municipio y estado, o elige en el mapa.');
     $('hits').innerHTML = hits.map((h, i) => `<li><button type="button" data-h="${i}" class="w-full text-left px-2 py-2 text-xs hover:bg-slate-100">${esc(h.display_name)}</button></li>`).join('');
-  } catch { say('Address search is not available now. Use Pick on map.', true); }
+  } catch { say('La búsqueda de direcciones no está disponible ahora. Elige en el mapa.', true); }
 };
 $('hits').onclick = e => { const b = e.target.closest('[data-h]'); if (b) { const h = hits[b.dataset.h]; setStart(h.display_name.split(',')[0], +h.lat, +h.lon); } };
 $('pick').onclick = () => setPicking(!picking);
-$('gps').onclick = () => { if (!navigator.geolocation) return say('This browser does not share location.', true); say('Finding you…'); navigator.geolocation.getCurrentPosition(p => setStart('My location', p.coords.latitude, p.coords.longitude), () => say('Location is off or blocked. Search or pick on the map.', true), { timeout: 10000 }); };
-$('clear').onclick = () => { START = null; star?.remove(); star = null; $('startName').textContent = 'none'; $('hits').innerHTML = ''; say('Adds straight-line distances. Search sends what you type to OpenStreetMap.'); refresh(false); };
-map.on('click', e => { if (picking) setStart('Point on the map', e.latlng.lat, e.latlng.lng); });
+$('gps').onclick = () => { if (!navigator.geolocation) return say('Este navegador no comparte la ubicación.', true); say('Buscando tu ubicación…'); navigator.geolocation.getCurrentPosition(p => setStart('Mi ubicación', p.coords.latitude, p.coords.longitude), () => say('La ubicación está apagada o bloqueada. Busca o elige en el mapa.', true), { timeout: 10000 }); };
+$('clear').onclick = () => { START = null; star?.remove(); star = null; $('startName').textContent = 'ninguno'; $('hits').innerHTML = ''; say('Agrega distancias en línea recta. Al buscar, el texto se envía a OpenStreetMap.'); refresh(false); };
+map.on('click', e => { if (picking) setStart('Punto en el mapa', e.latlng.lat, e.latlng.lng); });
 addEventListener('keydown', e => { if (e.key === 'Escape') setPicking(false); });
 
-$('reg').innerHTML = '<option value="0">All Mexico</option>' + [...REGIONS].sort((a, b) => a.n.localeCompare(b.n, 'es')).map(r => `<option value="${r.id}">${r.n} (${r.id}, SNTSS ${r.sn})</option>`).join('');
+$('reg').innerHTML = '<option value="0">Todo México</option>' + [...REGIONS].sort((a, b) => a.n.localeCompare(b.n, 'es')).map(r => `<option value="${r.id}">${r.n} (${r.id}, SNTSS ${r.sn})</option>`).join('');
 $('reg').onchange = () => setRegion(+$('reg').value);
 let typing; $('q').oninput = () => { clearTimeout(typing); typing = setTimeout(() => refresh(true), 200); };
 for (const id of ['k1', 'k2', 'k3', 'cMF']) $(id).onchange = () => refresh(false);
@@ -1691,22 +1726,30 @@ const picks = new Set([0]);
 const docs = (u, i) => u.d[i]?.[0] || 0, picked = u => [...picks].reduce((t, i) => t + docs(u, i), 0);
 const specOk = u => !$('only').checked || !picks.size || [...picks][$('how').value](i => docs(u, i) > 0);
 const custom = () => picks.size !== 1 || !picks.has(0);
-const pickNames = () => [...picks].map(i => DOCS[i]).join(', ') || 'none';
+const pickNames = () => [...picks].map(i => DOCS[i]).join(', ') || 'ninguno';
 const pickLine = u => [...picks].map(i => `${docs(u, i)} ${DOCS[i].toLowerCase()}`).join(', ');
-const allDocs = u => { const l = Object.entries(u.d).filter(([, v]) => v[0]).sort((a, b) => b[1][0] - a[1][0]); return `<details class="mt-1"><summary class="cursor-pointer font-bold underline">All doctors here (${l.reduce((t, [, v]) => t + v[0], 0)})</summary><table class="w-full text-xs mt-1 block max-h-36 overflow-y-auto"><tr class="text-left"><th class="pr-3">Type</th><th class="pr-3">Doctors</th><th>Consultorios</th></tr>${l.map(([i, v]) => `<tr class="border-t ${picks.has(+i) ? 'bg-amber-50 font-bold' : ''}"><td class="pr-3">${DOCS[i]}</td><td class="pr-3">${v[0]}</td><td>${v[1] || '–'}</td></tr>`).join('')}</table></details>`; };
+const allDocs = u => { const l = Object.entries(u.d).filter(([, v]) => v[0]).sort((a, b) => b[1][0] - a[1][0]); return `<details class="mt-1"><summary class="cursor-pointer font-bold underline">Todos los médicos (${l.reduce((t, [, v]) => t + v[0], 0)})</summary><table class="w-full text-xs mt-1 block max-h-36 overflow-y-auto"><tr class="text-left"><th class="pr-3">Tipo</th><th class="pr-3">Médicos</th><th>Consultorios</th></tr>${l.map(([i, v]) => `<tr class="border-t ${picks.has(+i) ? 'bg-amber-50 font-bold' : ''}"><td class="pr-3">${DOCS[i]}</td><td class="pr-3">${v[0]}</td><td>${v[1] || '–'}</td></tr>`).join('')}</table></details>`; };
 function drawSpec() {
-  $('specSum').textContent = picks.size > 3 ? `${picks.size} types` : pickNames();
+  $('specSum').textContent = picks.size > 3 ? `${picks.size} tipos` : pickNames();
   $('specList').innerHTML = DOCS.map((n, i) => !UNITS.some(u => docs(u, i)) ? '' : `<label class="flex items-center gap-2 py-1"><input type="checkbox" data-doc="${i}" ${picks.has(i) ? 'checked' : ''} class="w-4 h-4 shrink-0"><span>${n} <span class="text-slate-500">${UNITS.reduce((t, u) => t + docs(u, i), 0).toLocaleString('en-US')}</span></span></label>`).join('');
 }
 $('specList').onchange = e => { const i = +e.target.dataset.doc, first = !custom() && i; // the first specialty replaces the default, so only sites that have it stay
   if (first) { picks.clear(); $('specList').querySelector('[data-doc="0"]').checked = false; }
-  e.target.checked ? picks.add(i) : picks.delete(i); $('only').checked = custom() && picks.size > 0; $('specSum').textContent = picks.size > 3 ? `${picks.size} types` : pickNames(); refresh(true); };
+  e.target.checked ? picks.add(i) : picks.delete(i); $('only').checked = custom() && picks.size > 0; $('specSum').textContent = picks.size > 3 ? `${picks.size} tipos` : pickNames(); refresh(true); };
 $('only').onchange = $('how').onchange = () => refresh(true);
 $('specReset').onclick = () => { picks.clear(); picks.add(0); $('only').checked = false; drawSpec(); refresh(true); };
 drawSpec();
 
 map.fitBounds(MEXICO, { animate: false }); refresh(true);
-map.on('zoomend', () => { for (const u of shown) styleDot(u); }); map.on('moveend', drawLabels);
+map.on('zoomend', () => { for (const u of shown) styleDot(u); }); map.on('moveend', drawPins);
+// Bring a popup fully into view at once. An animated pan can be cut short and leave it off screen. On phones, keep clear of the List button.
+const showPopup = p => {
+  const m = map.getContainer().getBoundingClientRect(), b = p.getElement().getBoundingClientRect(), top = innerWidth < 768 ? 66 : 12, push = (lo, hi) => lo < 0 ? lo : hi > 0 ? hi : 0;
+  const d = [push(b.left - m.left - 8, b.right - m.right + 8), push(b.top - m.top - top, b.bottom - m.bottom + 12)];
+  if (d[0] || d[1]) map.panBy(d, { animate: false });
+};
+map.on('popupopen', e => { showPopup(e.popup); setTimeout(() => map.hasLayer(e.popup) && showPopup(e.popup), 50); }); new ResizeObserver(() => { map.invalidateSize(); drawPins(); }).observe($('map'));
+document.querySelector('.leaflet-control-layers-toggle').title = 'Capas';
 </script>
 </body>
 </html>
