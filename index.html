@@ -33,7 +33,7 @@
 <aside id="side" class="fixed md:static inset-y-0 left-0 z-[1100] w-[88vw] max-w-[380px] shrink-0 bg-white shadow-xl flex flex-col overflow-y-auto transition-transform -translate-x-full md:translate-x-0" aria-label="Regiones, unidades y filtros">
   <div class="p-3 border-b space-y-2">
     <div class="flex items-start justify-between gap-2">
-      <h1 class="font-bold text-base leading-tight">IMSS México <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.8, ver novedades">v1.8</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span class="font-normal text-xs text-slate-600">Clínicas, hospitales y médicos en los 32 estados</span></h1>
+      <h1 class="font-bold text-base leading-tight">IMSS México <button type="button" id="ver" class="ml-1 align-middle border border-slate-400 rounded px-2 py-1 text-xs font-bold text-slate-700" title="Ver novedades" aria-label="Versión 1.9, ver novedades">v1.9</button><span id="visits" hidden class="ml-2 align-middle text-xs font-normal text-slate-600 whitespace-nowrap" title="Visitantes desde el 23 de diciembre de 2026"></span><br><span class="font-normal text-xs text-slate-600">Clínicas, hospitales y médicos en los 32 estados</span></h1>
       <button id="close" class="md:hidden px-3 py-2 rounded border" aria-label="Cerrar lista">✕</button>
     </div>
     <div class="rounded border border-amber-300 bg-amber-50 p-2 space-y-2" lang="es">
@@ -109,6 +109,7 @@
     <section class="rounded border border-teal-700 bg-teal-50 p-3"><h3 class="font-bold">¿Cómo funciona el sistema de salud?</h3><p class="mt-1">Cómo se creó, quién lo paga, dónde entran el IMSS-Bienestar y el IMSS rural, y cuántos médicos tiene cada institución, con gráficas.</p><a class="inline-block mt-2 rounded bg-teal-700 text-white font-bold px-3 py-2" href="sistema.html">Ver la explicación →</a></section>
     <section class="rounded border border-teal-700 bg-teal-50 p-3"><h3 class="font-bold">¿Cómo funciona el SNTSS?</h3><p class="mt-1">Cómo se organiza, cómo se eligen sus dirigentes, qué hace cada secretaría y los datos de las 37 secciones.</p><a class="inline-block mt-2 rounded bg-teal-700 text-white font-bold px-3 py-2" href="sntss.html">Ver el SNTSS →</a></section>
     <section class="rounded border border-teal-700 bg-teal-50 p-3"><h3 class="font-bold">¿Quieres hacer una permuta?</h3><p class="mt-1">Compara tu unidad con otra: médicos, turnos, pacientes y servicios.</p><a class="inline-block mt-2 rounded bg-teal-700 text-white font-bold px-3 py-2" href="index.html#permuta">Comparar unidades →</a></section>
+    <section id="formacion"><h3 class="font-bold">Pasantes, internos y residentes</h3><p class="mt-1">Los tres se están formando, en este orden:</p><ol class="list-decimal pl-5 mt-1 space-y-1"><li><b>Interno:</b> estudiante de medicina que hace sus prácticas de tiempo completo en un hospital, siempre supervisado. Aún no termina la carrera.</li><li><b>Pasante:</b> ya hizo el internado y cumple su servicio social, de 12 meses. En el IMSS, 7 de cada 10 están en clínicas.</li><li><b>Residente:</b> médico ya titulado que estudia una especialidad, por ejemplo medicina familiar.</li></ol><p class="mt-1">Los médicos del mapa no los incluyen. Que una unidad no tenga ninguno registrado no significa que no dé cursos a su personal. Fuentes: Secretaría de Salud, 31 de diciembre de 2025; normas <a class="underline" target="_blank" rel="noopener" href="https://platiica.economia.gob.mx/wp-content/uploads/sites/2/PDF_Normas_Publicas/NOM-033-SSA-2023.pdf">NOM-033</a> (internado), <a class="underline" target="_blank" rel="noopener" href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5354092">NOM-009</a> (servicio social) y <a class="underline" target="_blank" rel="noopener" href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5720561">NOM-001</a> (residencias).</p></section>
     <section><h3 class="font-bold">¿Tienes un dato o una corrección?</h3><p class="mt-1">Avísame si algo cambió, si ves un error o si conoces información que ayude a mejorar el sitio.<!--CORREO--> Puedes <a class="underline" target="_blank" rel="noopener" href="https://github.com/Marvintron/imss-mapas/issues/new">escribir un mensaje público en GitHub</a> (requiere una cuenta gratuita). Incluye el nombre de la unidad y, si puedes, la fuente. No envíes datos de pacientes.</p></section>
     <section><h3 class="font-bold">De dónde sale la información</h3><ul class="list-disc pl-5 mt-1 space-y-1">
       <li><b>Médicos, consultorios y camas:</b> <a class="underline" target="_blank" rel="noopener" href="http://www.dgis.salud.gob.mx/contenidos/basesdedatos/da_recursos_gobmx.html">Secretaría de Salud, Recursos en Salud Sectorial</a>, al 31 de diciembre de 2025.</li>
@@ -126,6 +127,7 @@
       <li>Al buscar una dirección, el texto se envía a OpenStreetMap.</li>
       <li>Es un proyecto personal, sin relación oficial con el IMSS ni con el SNTSS.</li></ul></section>
     <section id="news" tabindex="-1"><h3 class="font-bold">Novedades</h3><ul class="list-disc pl-5 mt-1 space-y-1">
+      <li><b>Versión 1.9</b> (23 de diciembre de 2026): Pasantes, internos y residentes de cada unidad. En la permuta: telemedicina, consultas estimadas por día y qué pasa con IMSS rural e IMSS-Bienestar.</li>
       <li><b>Versión 1.8</b> (23 de diciembre de 2026): Herramienta de permuta: compara tu unidad con otra. Estimación de pacientes para 2027 y 2028. Página nueva del SNTSS con las 37 secciones y sus sitios. Línea del tiempo ilustrada del sistema de salud.</li>
       <li><b>Versión 1.7</b> (23 de diciembre de 2026): Porcentajes de aumento o baja y número probable para 2026 en cada unidad. Pacientes de 2026 en la gráfica. Once clínicas que no tenían pacientes de 2026 ya los tienen. Página nueva: cómo funciona el sistema de salud.</li>
       <li><b>Versión 1.6</b> (23 de diciembre de 2026): Pacientes y consultorios de noviembre de 2026. Etiqueta verde en las 38 clínicas con consultorios nuevos y filtro para verlas.</li>
@@ -165,7 +167,12 @@
         <li>No se puede en los dos años antes de la jubilación, ni con trámites de invalidez, cambio de rama, promoción o renuncia.</li>
         <li>Después no puede arrepentirse solo uno: la renuncia la tienen que pedir los dos por escrito.</li>
         <li>El IMSS no paga traslado ni viáticos en una permuta.</li></ul>
-      <p class="text-xs">Fuente: <a class="underline" target="_blank" rel="noopener" href="https://media.sntss.org.mx/media/elements/contrato-colectivo-de-trabajo-2025-2027.pdf">Contrato Colectivo 2025–2027</a>, cláusulas 1, 52 y 99; Reglamento de Escalafón, artículos 45 a 51, y Reglamento de Bolsa de Trabajo, artículo 53. Confirma con tu sección cuál reglamento te toca.</p>
+      <p class="font-bold">¿Con quién se puede?</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>Otra sección del SNTSS: sí.</b> El contrato y los estatutos son nacionales, así que las reglas son las mismas en las 37 secciones. Cambia la oficina que lleva el trámite.</li>
+        <li><b>IMSS rural: para un médico familiar, difícil por ahora.</b> Es parte del IMSS desde julio de 2025, pero sus reglas propias siguen vigentes mientras termina la integración. Piden la misma categoría, y a fines de 2025 sus plazas de base eran de médico general y médico no familiar; ninguna de médico familiar. Pregunta en Admisión y Cambios si ya cambió.</li>
+        <li><b>IMSS-Bienestar: no.</b> Es otra institución, con otro patrón y otras condiciones de trabajo. Pasarte ahí sería entrar a otro empleo, no permutar.</li></ul>
+      <p class="text-xs">Fuente: <a class="underline" target="_blank" rel="noopener" href="https://media.sntss.org.mx/media/elements/contrato-colectivo-de-trabajo-2025-2027.pdf">Contrato Colectivo 2025–2027</a>, cláusulas 1, 52 y 99; y Reglamento de Escalafón, artículos 45 a 51. Para el IMSS rural: transitorios del contrato y su propio Reglamento de Bolsa de Trabajo, artículos 23 y 53; plazas, <a class="underline" target="_blank" rel="noopener" href="https://sidof.segob.gob.mx/notas/docFuente/5792111">Diario Oficial, 30 de junio de 2026</a>.</p>
     </div></details>
   </div>
 </dialog>
@@ -1649,7 +1656,7 @@ const EXTRA = {}, SYS = { bienestar: { box: 'sB', n: 'IMSS-Bienestar', pin: 'B',
 const isOn = u => $(u.sys ? SYS[u.sys].box : 'sI').checked, col = u => u.sys ? SYS[u.sys].c : R[u.reg].c;
 const rank = u => custom() ? picked(u) : docs(u, u.sys ? 1 : 0); // these units have no médicos familiares, so they go by médicos generales
 const fetching = {};
-const loadSys = key => fetching[key] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${key}.js?v=1.8`; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => {
+const loadSys = key => fetching[key] ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${key}.js?v=1.9`; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => {
   const { t, m, u: rows } = EXTRA[key];
   for (const [clues, name, reg, lvl, ti, mi, lat, lng, addr, d, [tot, beds, bU, res, pas, enf], approx] of rows) {
     const u = { sys: key, clues, name, reg, lvl, type: t[ti], mun: m[mi], lat, lng, addr, d, tot, beds, bU, res, pas, enf, approx, p: 0, yr: 25, load: null, cMF: d[0]?.[1] || 0, no: '', code: SYS[key].pin };
@@ -1882,20 +1889,22 @@ const chg = (a, b) => { const p = 100 * (b / a - 1), t = Math.abs(p); return `${
 const delta = (a, b) => a === b ? '= igual' : `${b > a ? '▲ +' : '▼ −'}${num0(Math.abs(b - a))}${a ? ` (${chg(a, b)})` : ''}`; // change in number and percentage
 const changes = (ys, v) => { const f = v.findIndex(x => x != null), z = v.length - 1; if (f < 0 || f === z || v[z] == null) return ''; return `<div class="text-xs"><b>Desde ${ys[f]}:</b> ${delta(v[f], v[z])}${v[z - 1] != null && z - 1 > f ? ` · <b>Último año:</b> ${delta(v[z - 1], v[z])}` : ''}</div>`; };
 const yearTable = (ys, v, what) => { let last = null; const rows = ys.map((q, i) => { if (v[i] == null) return ''; const d = last == null ? '–' : delta(last, v[i]); last = v[i]; return `<tr class="border-t"><td class="pr-3">${q}</td><td class="pr-3">${num0(v[i])}</td><td>${d}</td></tr>`; }).filter(Boolean).reverse(); return `<details><summary class="cursor-pointer text-xs underline">Ver cada año</summary><table class="w-full text-xs"><tr class="text-left"><th>Año</th><th>${what}</th><th>Cambio</th></tr>${rows.join('')}</table></details>`; };
+const TRAIN = [['pasante de medicina', 'pasantes de medicina'], ['interno', 'internos'], ['residente', 'residentes']];
+function trainLine(u) { const t = HIST?.tr[cluesOf(u)]; return u.sys || t == null ? '' : `<div class="mt-1"><b>En formación:</b> ${t ? t.map((x, k) => x && `${num0(x)} ${TRAIN[k][x === 1 ? 0 : 1]}`).filter(Boolean).reverse().join(', ') : 'ninguno registrado'}</div>`; }
 function histBlock(u) {
   if (!HIST) return '<div class="mt-1 text-xs">Cargando la historia…</div>';
   const i = mineId(u), name = MINE[i], id = cluesOf(u), now = docs(u, i), box = (sum, body) => `<details class="mt-1" data-hist><summary class="cursor-pointer font-bold underline">${sum}</summary>${body}</details>`;
   if (u.sys === 'rural') return '<div class="mt-1 text-xs">Sin historia comparable: sus códigos cambiaron en 2025.</div>';
   if (u.sys) { const b = HIST.b24[id]; if (b === 0) return '<div class="mt-1 text-xs">Sin dato de 2024 para comparar.</div>'; const was = b && i in b ? b[i] : now; return `<div class="mt-1"><b>${name}:</b> ${was} en 2024 → ${now} en 2025, ${delta(was, now)} <span class="text-xs">(no hay años anteriores comparables)</span></div>`; }
   const v = HIST.doc[id]?.[i], e = estOf(u), p = HIST.pat[id], pe = HIST.pe[id];
-  if (!v && !p) return '<div class="mt-1 text-xs">Sin historia pública para esta unidad.</div>';
+  if (!v && !p) return trainLine(u) + '<div class="mt-1 text-xs">Sin historia pública para esta unidad.</div>';
   let body = '';
   if (v) body += `<div class="mt-1 text-xs font-bold">${name}: médicos por año</div>${changes(HIST.y, v)}${chart(HIST.y, v, '#0f766e', e && [[2026, e[0], e[1], e[4]]], name)}${yearTable(HIST.y, v, 'Médicos')}`; else body += `<div class="mt-1 text-xs">${name}: ninguno registrado desde 2012.</div>`;
   if (e) body += `<div class="text-xs my-1 p-2 rounded bg-teal-50 border border-teal-700"><b>Estimación 2026: ${e[4] === 1 ? '1 médico' : `unos ${e[4]} médicos`}</b> ${delta(v.at(-1), e[4])}${e[0] === e[1] ? '' : `<br>Lo más probable: entre ${e[0]} y ${e[1]}`}<br>Probabilidad de subir: ${e[2]}% · de bajar: ${e[3]}% (menos confiable)</div>`;
   if (p) { const ys = p.map((_, k) => 2011 + k), jump = p.some((x, k) => k > 4 && x > 3000 && p[k - 1] && (x / p[k - 1] > 1.35 || x / p[k - 1] < .7));
     body += `<div class="mt-1 text-xs font-bold">Pacientes adscritos por año</div>${changes(ys, p)}${chart(ys, p, '#64748b', pe && [[2027, ...pe.slice(0, 3)], [2028, ...pe.slice(3)]], 'Pacientes')}${pe ? `<div class="text-xs my-1 p-2 rounded bg-slate-100 border border-slate-400"><b>Estimación de pacientes</b><br><b>2027: unos ${num0(pe[2])}</b> ${delta(p.at(-1), pe[2])}. Entre ${num0(pe[0])} y ${num0(pe[1])}.<br><b>2028: unos ${num0(pe[5])}</b> ${delta(p.at(-1), pe[5])} desde 2026. Entre ${num0(pe[3])} y ${num0(pe[4])}; menos segura.</div>` : ''}${yearTable(ys, p, 'Pacientes')}${jump ? '<div class="text-xs">Tiene saltos bruscos, quizá por cambios de registro o de adscripción.</div>' : ''}`; }
   body += `<button type="button" class="underline text-xs" onclick="$('help').showModal();$('est26').scrollIntoView()">Cómo se calcula. No es la probabilidad de una vacante.</button>`;
-  return box(`Historia y 2026${e ? `: unos ${e[4]} (${e[4] === v.at(-1) ? 'igual' : chg(v.at(-1), e[4])})` : ''}`, body);
+  return trainLine(u) + box(`Historia y 2026${e ? `: unos ${e[4]} (${e[4] === v.at(-1) ? 'igual' : chg(v.at(-1), e[4])})` : ''}`, body);
 }
 map.getContainer().addEventListener('toggle', ev => { // an opened chart makes the popup taller: bring it back into view
   const el = map._popup?.getElement(); if (!el) return; const box = el.querySelector('.leaflet-popup-content'), room = map.getSize().y - (innerWidth < 768 ? 66 : 8) - 44;
@@ -1904,7 +1913,7 @@ map.getContainer().addEventListener('toggle', ev => { // an opened chart makes t
   const m = map.getContainer().getBoundingClientRect(), b = el.getBoundingClientRect(), gap = innerWidth < 768 ? 66 : 8, dy = b.top < m.top + gap ? b.top - m.top - gap : b.bottom > m.bottom - 8 ? b.bottom - m.bottom + 8 : 0;
   if (dy) map.panBy([0, dy], { animate: false });
 }, true);
-{ const s = document.createElement('script'); s.src = 'historial.js?v=1.8'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); }; document.head.append(s); }
+{ const s = document.createElement('script'); s.src = 'historial.js?v=1.9'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); }; document.head.append(s); }
 
 map.fitBounds(MEXICO, { animate: false }); refresh(true);
 if (location.hash === '#bienestar-cdmx') { // link from the Mexico City map
@@ -1912,7 +1921,7 @@ if (location.hash === '#bienestar-cdmx') { // link from the Mexico City map
 }
 // ---- Permuta: two IMSS units side by side. #permuta=CLUES,CLUES opens it ready to share. servicios.js loads the first time.
 let SERV = null; const PM = { a: null, b: null }, BY = new Map(UNITS.map(u => [u.clues, u]));
-const loadServ = () => loadServ.p ??= new Promise(ok => { const s = document.createElement('script'); s.src = 'servicios.js?v=1.8'; s.onload = () => ok(); s.onerror = () => { loadServ.p = null; ok(); }; document.head.append(s); });
+const loadServ = () => loadServ.p ??= new Promise(ok => { const s = document.createElement('script'); s.src = 'servicios.js?v=1.9'; s.onload = () => ok(); s.onerror = () => { loadServ.p = null; ok(); }; document.head.append(s); });
 const pmFind = q => { const w = plain(q.trim()).split(/\s+/).filter(Boolean), exact = u => w.filter(x => /^\d+$/.test(x) ? u.no.split('-')[0] === x : plain(u.pre) === x || plain(u.mun) === x).length; return w.length ? UNITS.filter(u => !u.sys && w.every(x => u.key.includes(x))).sort((a, b) => exact(b) - exact(a) || rank(b) - rank(a)).slice(0, 7) : []; };
 function pmSet(k, u) { PM[k] = u; $('pmQ' + k).value = u ? u.name : ''; $('pmL' + k).classList.add('hidden'); pmDraw(); }
 for (const k of ['a', 'b']) {
@@ -1930,7 +1939,7 @@ function pmDraw() {
   try { history.replaceState(null, '', a || b ? `#permuta=${a?.clues || ''},${b?.clues || ''}` : location.pathname + location.search); } catch {}
   if (!a || !b) { $('pmOut').innerHTML = '<p class="p-3 rounded bg-slate-100">Elige las dos unidades para ver la comparación.</p>'; return; }
   if (a === b) { $('pmOut').innerHTML = '<p class="p-3 rounded bg-amber-50 border border-amber-300">Elegiste la misma unidad dos veces.</p>'; return; }
-  const ra = R[a.reg], rb = R[b.reg], km = map.distance([a.lat, a.lng], [b.lat, b.lng]) / 1000, da = docs(a, i), db = docs(b, i), sa = SERV?.u[a.clues], sb = SERV?.u[b.clues], pe = u => HIST?.pe[u.clues], perRoom = u => u.p && u.rooms ? u.p[1] / u.rooms : null;
+  const ra = R[a.reg], rb = R[b.reg], km = map.distance([a.lat, a.lng], [b.lat, b.lng]) / 1000, da = docs(a, i), db = docs(b, i), sa = SERV?.u[a.clues], sb = SERV?.u[b.clues], pe = u => HIST?.pe[u.clues], tr = (u, k) => { const t = HIST?.tr[u.clues]; return t == null ? null : t ? t[k] : 0; }, perDay = u => { if (!u.p || !u.rooms) return null; const x = Math.round(u.p[0] * 104e6 / 63792892 / 250 / u.rooms); return x > 40 ? 'más de 40' : x < 1 ? 'menos de 1' : `unas ${x}`; }, perRoom = u => u.p && u.rooms ? u.p[1] / u.rooms : null;
   const cell = v => v == null ? '<span class="text-slate-500">Sin dato</span>' : typeof v === 'number' ? num(v) : v;
   const row = (n, x, y, note) => `<tr class="border-t align-top"><th scope="row" class="text-left font-normal py-2 pr-2">${n}</th><td class="py-2 pr-2">${cell(x)}</td><td class="py-2">${cell(y)}${typeof x === 'number' && typeof y === 'number' && !note ? `<span class="block text-xs text-slate-600">${(d => d ? `${d > 0 ? '▲ ' : '▼ '}${num(Math.abs(d))} ${d > 0 ? 'más' : 'menos'}` : '= igual')(Math.round(y) - Math.round(x))}</span>` : ''}</td></tr>`;
   const group = (n, rows) => `<tbody><tr><th colspan="3" scope="colgroup" class="text-left bg-slate-100 px-2 py-1">${n}</th></tr>${rows.join('')}</tbody>`;
@@ -1949,10 +1958,12 @@ function pmDraw() {
   ${group('La unidad', [row('Nivel', LEVEL[a.lvl], LEVEL[b.lvl]), row('Lugar', `${esc(a.mun)}, ${ra.n}`, `${esc(b.mun)}, ${rb.n}`), row('Sección del SNTSS', ra.sn, rb.sn)])}
   ${group('Médicos', [row(DOCS[i], da, db), row('Estimación 2026', est(a), est(b)), row('Sus consultorios', a.d[i]?.[1] || 0, b.d[i]?.[1] || 0), ...(i ? [row('Médicos familiares', docs(a, 0), docs(b, 0))] : []), ...(i === 1 ? [] : [row('Médicos generales', docs(a, 1), docs(b, 1))]), ...(i === 2 ? [] : [row('Urgenciólogos', docs(a, 2), docs(b, 2))]), row('Todos los médicos', a.tot, b.tot), row('Enfermería', sa ? sa[0] : null, sb ? sb[0] : null)])}
   ${group('Turnos de medicina familiar', [row(`${t === '2' ? '<b>Matutino</b>' : 'Matutino'}<span class="block text-xs text-slate-600">consultorios</span>`, a.p ? a.p[2] : null, b.p ? b.p[2] : null), row(`${t === '3' ? '<b>Vespertino</b>' : 'Vespertino'}<span class="block text-xs text-slate-600">consultorios</span>`, a.p ? a.p[3] : null, b.p ? b.p[3] : null)])}
-  ${group('Pacientes', [row('Con consultorio asignado', a.p ? a.p[1] : null, b.p ? b.p[1] : null), row('Por médico familiar', a.load, b.load), row('Por consultorio y turno', perRoom(a), perRoom(b)), row('Inscritos, estimación 2027', pest(a), pest(b), 1)])}
+  ${group('Médicos en formación', [row('Residentes', tr(a, 2), tr(b, 2)), row('Internos', tr(a, 1), tr(b, 1)), row('Pasantes de medicina', tr(a, 0), tr(b, 0))])}
+  ${group('Pacientes', [row('Con consultorio asignado', a.p ? a.p[1] : null, b.p ? b.p[1] : null), row('Por médico familiar', a.load, b.load), row('Por consultorio y turno', perRoom(a), perRoom(b)), row('Consultas al día por consultorio y turno, estimación', perDay(a), perDay(b)), row('Inscritos, estimación 2027', pest(a), pest(b), 1)])}
   ${group('Camas', [row('De hospital', a.beds, b.beds), row('De urgencias', a.bU, b.bU)])}</table>
   <h3 class="font-bold mt-4">Servicios</h3>${both ? `<p class="mt-2 mb-1 font-bold">Solo allá</p><div>${chips(pick((x, y) => !x && y), [sb], 'bg-teal-50 border-teal-700')}</div><p class="mt-2 mb-1 font-bold">Solo en tu unidad</p><div>${chips(pick((x, y) => x && !y), [sa], 'bg-amber-50 border-amber-500')}</div><p class="mt-2 mb-1 font-bold">En las dos</p><div>${chips(pick((x, y) => x && y), [sa, sb], 'bg-white border-slate-300')}</div>` : `<p>${SERV ? 'Una de las dos unidades no aparece en el archivo de servicios de 2025.' : 'No se han cargado los servicios.'}</p>`}
   <p class="text-xs mt-3">Médicos, camas y servicios: Secretaría de Salud, diciembre de 2025. Consultorios por turno y pacientes: IMSS, noviembre de 2026. Los turnos solo se publican para medicina familiar; el turno nocturno, los horarios y las vacantes no son públicos. Un servicio que no aparece pudo no haberse reportado.</p>
+  <p class="text-xs mt-2">Consultas al día: cálculo propio y aproximado. Reparte entre los consultorios de cada unidad 1.6 consultas al año por persona inscrita, el promedio del IMSS en 2025, en 250 días. El IMSS dice que un médico familiar da <a class="underline" target="_blank" rel="noopener" href="https://www.imss.gob.mx/node/110564">24 consultas en seis horas</a>. No cuenta a quienes llegan sin cita a urgencias. Ningún dato público dice si hay sala de descanso, comedor o aulas.</p>
   <div class="flex flex-wrap gap-2 mt-3 text-xs"><button type="button" data-map="a" class="border rounded px-3 py-2 font-bold">Ver mi unidad en el mapa</button><button type="button" data-map="b" class="border rounded px-3 py-2 font-bold">Ver la otra en el mapa</button></div>`;
 }
 $('pmBtn').onclick = () => openPermuta(); $('pmX').onclick = () => $('pm').close(); $('pm').onclick = e => { if (e.target === $('pm')) $('pm').close(); };

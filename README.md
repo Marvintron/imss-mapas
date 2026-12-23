@@ -6,7 +6,7 @@ Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y
 
 - `index.html`: los 32 estados, 37 regiones y 1,455 unidades. Con un interruptor también muestra IMSS-Bienestar (9,316 unidades) e IMSS rural (3,740).
 - `bienestar.js` y `rural.js`: esas dos listas. Solo se descargan al activarlas.
-- `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a noviembre de 2026) con estimaciones de médicos para 2026 y de pacientes para 2027 y 2028.
+- `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a noviembre de 2026) con estimaciones de médicos para 2026 y de pacientes para 2027 y 2028; pasantes, internos y residentes de 2025.
 - `servicios.js`: servicios, equipo y enfermería por unidad. Lo usa la herramienta de permuta, que compara dos unidades (`index.html#permuta`).
 - `sistema.html`: cómo se creó el sistema de salud público, quién lo paga y cuántos médicos tiene cada institución.
 - `sntss.html`: cómo funciona el sindicato, cómo se eligen sus dirigentes y directorio de las 37 secciones.
