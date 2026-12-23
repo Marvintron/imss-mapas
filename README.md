@@ -26,4 +26,4 @@ Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en l
 - Reglas de cambio y permuta, sueldos y aportaciones al sindicato: Contrato Colectivo de Trabajo IMSS–SNTSS 2025–2027 e Informe de los Servicios Personales en el IMSS 2025 (Diario Oficial, 30 de junio de 2026)
 - Plazas ocupadas y vacantes (30 de septiembre de 2026), sueldos por puesto y dinero entregado al sindicato: Plataforma Nacional de Transparencia. Sueldos de altos mandos: Presupuesto de Egresos de la Federación 2026
 
-Aquí no se publican nombres de trabajadores. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.
+Los únicos nombres son los de titulares, directores, subdirectores, subdelegados y jefes de Prestaciones Médicas, tomados de listas públicas del IMSS; no se publican los del resto del personal. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.
