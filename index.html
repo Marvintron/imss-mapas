@@ -1913,7 +1913,7 @@ map.getContainer().addEventListener('toggle', ev => { // an opened chart makes t
   const m = map.getContainer().getBoundingClientRect(), b = el.getBoundingClientRect(), gap = innerWidth < 768 ? 66 : 8, dy = b.top < m.top + gap ? b.top - m.top - gap : b.bottom > m.bottom - 8 ? b.bottom - m.bottom + 8 : 0;
   if (dy) map.panBy([0, dy], { animate: false });
 }, true);
-{ const s = document.createElement('script'); s.src = 'historial.js?v=1.9'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); }; document.head.append(s); }
+{ const s = document.createElement('script'); s.src = 'historial.js?v=1.9'; s.async = true; s.onload = () => { refresh(false); const p = map._popup; if (p?.isOpen()) p.setContent(p._content); if (typeof pmDraw === 'function' && $('pm').open) pmDraw(); }; document.head.append(s); }
 
 map.fitBounds(MEXICO, { animate: false }); refresh(true);
 if (location.hash === '#bienestar-cdmx') { // link from the Mexico City map
