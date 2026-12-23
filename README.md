@@ -7,9 +7,11 @@ Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y
 - `index.html`: los 32 estados, 37 regiones y 1,455 unidades. Con un interruptor también muestra IMSS-Bienestar (9,316 unidades) e IMSS rural (3,740).
 - `bienestar.js` y `rural.js`: esas dos listas. Solo se descargan al activarlas.
 - `historial.js`: médicos por unidad y tipo (2012 a 2025, sin 2014 ni 2015), pacientes por clínica (2011 a noviembre de 2026) con estimaciones de médicos para 2026 y de pacientes para 2027 y 2028; pasantes, internos y residentes de 2025.
-- `servicios.js`: servicios, equipo y enfermería por unidad. Lo usa la herramienta de permuta, que compara dos unidades (`index.html#permuta`).
+- `servicios.js`: servicios, equipo y enfermería por unidad. Lo usa la herramienta de cambio o permuta, que compara dos unidades (`index.html#permuta`).
 - `sistema.html`: cómo se creó el sistema de salud público, quién lo paga y cuántos médicos tiene cada institución.
-- `sntss.html`: cómo funciona el sindicato, cómo se eligen sus dirigentes y directorio de las 37 secciones.
+- `sueldos.html`: sueldo mensual por puesto en el IMSS, IMSS rural e IMSS-Bienestar, y plazas vacantes por región y unidad.
+- `plazas.js`: plazas ocupadas y vacantes de cada unidad. Lo usan los dos mapas.
+- `sntss.html`: cómo funciona el sindicato, cuánto dinero recibe, cuánto paga el IMSS por categoría, qué pasa con la antigüedad al cambiarse y directorio de las 37 secciones.
 - `cdmx.html`: Ciudad de México, con tiempos en transporte público desde cualquier punto de partida, turnos, escuelas cercanas y escuelas de la UNAM.
 
 Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en la rama `main`.
@@ -21,6 +23,7 @@ Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en l
 - Transporte de la Ciudad de México: horarios oficiales GTFS
 - Contornos de las regiones: Natural Earth
 - Secciones sindicales: directorio y estatutos del SNTSS (septiembre de 2026)
-- Reglas de permuta: Contrato Colectivo de Trabajo IMSS–SNTSS 2025–2027
+- Reglas de cambio y permuta, sueldos y aportaciones al sindicato: Contrato Colectivo de Trabajo IMSS–SNTSS 2025–2027 e Informe de los Servicios Personales en el IMSS 2025 (Diario Oficial, 30 de junio de 2026)
+- Plazas ocupadas y vacantes (30 de septiembre de 2026), sueldos por puesto y dinero entregado al sindicato: Plataforma Nacional de Transparencia. Sueldos de altos mandos: Presupuesto de Egresos de la Federación 2026
 
-Las vacantes no son públicas, así que los mapas no las muestran. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.
+Aquí no se publican nombres de trabajadores. Algunas secciones y ubicaciones son inferidas, y los mapas lo indican. Proyecto no oficial, sin relación con el IMSS ni con el SNTSS.
