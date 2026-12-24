@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Copyright (C) 2026 Marvintron. SPDX-License-Identifier: AGPL-3.0-or-later (code and texts), ODbL-1.0 (compiled data). Source: https://github.com/Marvintron/imss-mapas -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo funciona el sistema de salud público en México</title>
 <meta name="description" content="Cómo se crearon el IMSS, el ISSSTE, el IMSS-Bienestar y el IMSS rural, quién los paga y cuántos médicos tiene cada uno, con gráficas.">
@@ -102,6 +103,7 @@ details{margin-top:8px;font-size:14px}summary{cursor:pointer;text-decoration:und
 </ul>
 <p class="n">Proyecto personal, sin relación oficial con ninguna de estas instituciones. ¿Ves un error? <a href="https://github.com/Marvintron/imss-mapas/issues/new" target="_blank" rel="noopener">Escríbeme en GitHub</a>.</p>
 <nav><a href="index.html">← Volver al mapa</a></nav>
+<p class="n" id="licencia"><b>Código abierto.</b> Puedes usar, copiar y cambiar este proyecto gratis. Si compartes o publicas tu versión, di de dónde salió y deja también abierto tu código y tus datos, con la misma licencia: <a href="https://github.com/Marvintron/imss-mapas/blob/main/LICENSE" target="_blank" rel="noopener">AGPL 3.0</a> para el código y los textos, <a href="https://github.com/Marvintron/imss-mapas/blob/main/LICENSE-DATOS" target="_blank" rel="noopener">ODbL 1.0</a> para los datos reunidos. <a href="https://github.com/Marvintron/imss-mapas" target="_blank" rel="noopener">Ver el código en GitHub</a>.</p>
 </main><div id="tip" role="status" hidden></div>
 <script>
 const tip=document.getElementById('tip'),show=e=>{const t=e.target.closest('[data-t]');if(!t){tip.hidden=true;return}tip.textContent=t.dataset.t;tip.hidden=false;const r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(r.top-h-6<8?r.bottom+6:r.top-h-6)+'px'};

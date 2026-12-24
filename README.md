@@ -16,6 +16,15 @@ Dos mapas gratuitos de clínicas y hospitales del IMSS en México, por región y
 
 Las páginas no necesitan compilarse. Para publicarlas, activa GitHub Pages en la rama `main`.
 
+## Licencia
+Copyright (C) 2026 Marvintron.
+
+Puedes usar, copiar y cambiar este proyecto gratis. Si compartes o publicas tu versión, incluso solo como página web, di de dónde salió y déjala abierta con la misma licencia.
+
+- **Código y textos:** [GNU AGPL 3.0 o posterior](LICENSE). Sin garantía de ningún tipo.
+- **Datos reunidos** (los archivos `.js` y las listas dentro de las páginas): [Open Database License 1.0](LICENSE-DATOS). Contienen información de OpenStreetMap, © colaboradores de OpenStreetMap, disponible con la misma licencia.
+- **Lo que no es mío:** los datos oficiales siguen las condiciones de cada fuente. Leaflet y Tailwind CSS conservan sus propias licencias.
+
 ## Fuentes
 - Médicos, consultorios y camas: Secretaría de Salud, Recursos en Salud Sectorial, 31 de diciembre de 2025
 - Pacientes: datos abiertos del IMSS, noviembre de 2026 (https://datos.imss.gob.mx/dataset/pda-2026); por año hasta 2024, Memoria Estadística 2025 del IMSS, cuadro II.16
